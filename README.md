@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: Copyright (c) 2025-2026 Andrew Wyatt (Fewtarius) -->
+
 # SAM Website
 
 Official documentation website for the Synthetic Autonomic Mind (SAM) ecosystem — SAM, CLIO, and ALICE. Open source AI tools for macOS and Linux: a native AI assistant, a terminal-native development agent, and local image & audio generation.
