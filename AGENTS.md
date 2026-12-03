@@ -16,7 +16,7 @@ The official documentation website for the Synthetic Autonomic Mind ecosystem (S
 - **Architecture:** Client-side rendering, no backend, deployed via push-to-main
 - **Live at:** https://www.syntheticautonomicmind.org
 - **Visibility:** Public
-- **License:** CC-BY-NC-4.0 (website content; SAM application is GPL-3.0)
+- **License:** CC-BY-NC-SA-4.0 (website content; SAM application is GPL-3.0)
 - **Sibling projects:** `../SAM/`, `../CLIO/`, `../ALICE/` (used as source-of-truth for feature documentation)
 
 ---
@@ -103,7 +103,7 @@ graph TB
 | `project-docs/` | Long-running session plans (gitignored) |
 | `.clio/` | CLIO internals (gitignored except `instructions.md`) |
 | `.doc-template.html` | HTML template for new doc pages |
-| `LICENSE` | CC-BY-NC-4.0 |
+| `LICENSE` | CC-BY-NC-SA-4.0 |
 | `robots.txt`, `sitemap.xml`, `CNAME` | SEO + domain config |
 
 ---
@@ -368,7 +368,7 @@ These are gitignored and persist across sessions.
 | Skip `<meta name="description">` | Hurts SEO | Every page needs a meta description |
 | Use `<div>` instead of semantic elements | Poor accessibility | Use `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<footer>` |
 | Commit without testing in browser | Broken changes ship | Always `python3 -m http.server` and click through |
-| Create `LICENSE` or change license terms | Project has CC-BY-NC-4.0 | Never touch the LICENSE file |
+| Create `LICENSE` or change license terms | Project has CC-BY-NC-SA-4.0 | Never touch the LICENSE file |
 | Add `TODO` placeholders in docs | Incomplete content ships | Finish the section or don't commit |
 | Reference private projects (SAM-AppStore) | Leaks private project existence | Stick to public SAM/CLIO/ALICE |
 | Add license headers to HTML files | Not needed for CC-licensed docs | Keep HTML files clean, no headers |

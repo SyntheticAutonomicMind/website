@@ -30,7 +30,7 @@ website/
 ├── robots.txt              # Search engine crawl rules
 ├── sitemap.xml             # Sitemap for SEO
 ├── CNAME                   # Domain configuration (syntheticautonomicmind.org)
-└── LICENSE                 # CC BY-NC 4.0 (website content)
+└── LICENSE                 # CC BY-NC-SA 4.0 (website content)
 ```
 
 ---
@@ -130,7 +130,7 @@ Each product has a distinct color palette defined as CSS variables:
 
 ## License
 
-This **website and documentation** is licensed under the **Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)**.
+This **website and documentation** is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**.
 
 **SAM, CLIO, and ALICE applications** are licensed under **GNU General Public License v3.0 (GPLv3)**.
 
