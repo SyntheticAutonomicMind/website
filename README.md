@@ -150,6 +150,7 @@ Push to `main` — the site deploys automatically to **www.syntheticautonomicmin
 ## Support
 
 - **Issues**: https://github.com/SyntheticAutonomicMind/website/issues
+- **Discussions**: https://github.com/orgs/SyntheticAutonomicMind/discussions
 - **SAM**: https://github.com/SyntheticAutonomicMind/SAM
 - **CLIO**: https://github.com/SyntheticAutonomicMind/CLIO
 - **ALICE**: https://github.com/SyntheticAutonomicMind/ALICE
