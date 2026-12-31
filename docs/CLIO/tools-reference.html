@@ -48,6 +48,8 @@
     <li><code>file_search</code> - Find files matching glob pattern</li>
     <li><code>grep_search</code> - Search file contents with regex</li>
     <li><code>semantic_search</code> - Hybrid keyword and symbol search across codebase</li>
+    <li><code>get_errors</code> - Get compilation or lint errors for a file</li>
+    <li><code>read_tool_result</code> - Read a persisted large tool result in chunks</li>
 </ul>
 
 <h2>version_control</h2>
@@ -184,6 +186,20 @@
     <li><code>create</code> - Write a new freeform skill (project or user scope)</li>
 </ul>
 <p>Skills are reusable prompt templates that CLIO discovers automatically when a request matches them. The catalog lives in <code>.clio/skills/</code> (project) or <code>~/.clio/skills/</code> (user).</p>
+<p>Skills load from three layouts: a flat <code>&lt;name&gt;.md</code> file, a <code>&lt;name&gt;/SKILL.md</code> directory, or a grouped <code>&lt;group&gt;/&lt;name&gt;/SKILL.md</code> directory. Auxiliary files next to a <code>SKILL.md</code> (reference docs, scripts, assets) are listed as <strong>resources</strong> the skill can read. <code>skill_load</code> accepts the exact name, the path below the skills root (for example <code>evals/benchmark-model</code>), or a full path - and a failed load reports the closest installed names.</p>
+
+<h2>bus_operations</h2>
+<p><strong>Purpose:</strong> Talk to external peer agents on the inter-agent bus</p>
+<h3>Operations:</h3>
+<ul>
+    <li><code>bus_send</code> - Send a message to a peer (optional kind, thread, reply-to)</li>
+    <li><code>bus_inbox</code> - Recent inbound messages</li>
+    <li><code>bus_acknowledge</code> - Send a short threaded ack back</li>
+    <li><code>bus_history</code> - Recent traffic, one peer or all</li>
+    <li><code>bus_status</code> - Bus state for this session</li>
+    <li><code>bus_peers</code> - List peers and their live state</li>
+</ul>
+<p>Registered when the session has joined the bus (<code>--bus-connect</code> or <code>/bus connect</code>). Peers are external AI processes, not CLIO sub-agents - see <a href="multi-agent.html#inter-agent-bus">Inter-Agent Bus</a>.</p>
 
 <h2>Tool Transparency</h2>
 <p>When CLIO uses tools, you see real-time notifications showing what's happening:</p>

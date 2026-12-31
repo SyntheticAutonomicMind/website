@@ -28,7 +28,7 @@
 <p>This comprehensive guide covers every setting, preference, and configuration option in SAM. Whether you're optimizing for speed, privacy, cost, or capability, these settings will help you get there.</p>
 <p><strong>What you'll configure:</strong>
 - API providers and model selection
-- Local model deployment (MLX and GGUF)
+- Model servers (Remote llama.cpp and custom endpoints)
 - Memory and context settings
 - System prompts and behavior
 - Advanced parameters for power users</p>
@@ -43,8 +43,8 @@
 <li><a href="#general-settings">General Settings</a></li>
 <li><a href="#location-settings">Location Settings</a></li>
 <li><a href="#remote-providers">Remote Providers</a></li>
-<li><a href="#local-models">Local Models</a></li>
-<li><a href="#personalities">Personalities</a></li>
+<li><a href="#web-search">Web Search</a></li>
+<li><a href="#model-servers">Model Servers</a></li>
 <li><a href="#shared-topics">Shared Topics</a></li>
 <li><a href="#conversation-settings">Conversation Settings</a></li>
 <li><a href="#advanced-parameters">Advanced Parameters</a></li>
@@ -110,11 +110,7 @@
 5. Click <strong>Test</strong> to verify the connection (optional)
 6. Click <strong>Save Provider</strong></p>
 <p><strong>Available Models</strong>:
-- gpt-4-turbo
-- gpt-4
-- gpt-3.5-turbo
-- gpt-4-1106-preview
-- gpt-3.5-turbo-1106</p>
+- SAM lists the models your OpenAI account exposes - pick them in the model picker</p>
 <p><strong>Settings</strong>:
 - Organization ID (optional)
 - API Base URL (for proxies)
@@ -176,175 +172,40 @@
 5. Paste API key
 6. Click <strong>Save Provider</strong></p>
 <p><strong>Note</strong>: Custom provider works with any OpenAI-compatible API endpoint, including Grok, Ollama, and other self-hosted services.</p>
+<p><strong>Other built-in providers</strong>: MiniMax, OpenRouter, Ollama Cloud, Z.AI (Chat), Z.AI (Coding), Cheaper Inference, API Route, and MartLLM (formerly UberLLM) are all available from the same dropdown. Anthropic is no longer a built-in provider type.</p>
 <hr />
-<h2 id="local-models">Local Models</h2>
-<p>SAM provides a comprehensive 3-tab interface for managing local models. Access it via <strong>SAM → Preferences → Local Models</strong>.</p>
-<h3 id="local-models-interface-overview">Local Models Interface Overview</h3>
-<p>The Local Models preferences are organized into three tabs for better workflow:</p>
-<p><strong>Installed Models Tab</strong>
-- View all downloaded models (GGUF, MLX)
-- Filter by type: All, GGUF, or MLX
-- Sort by name, size, or date added
-- See model details including size, type, and context window
-- Remove models you no longer need</p>
-<p><strong>Download Tab</strong>
-- Search up to 100 models from HuggingFace
-- Filter by type: All, GGUF, MLX, Q4, Q5, Q8
-- See context window requirements (16k+ recommended for full tool support)
-- Direct download with progress tracking
-- Models automatically appear in Installed tab when complete</p>
-<p><strong>Settings Tab</strong>
-- View storage location and disk usage
-- Configure model optimization settings
-- Quick access to model directories</p>
-<h3 id="downloading-models-recommended-method">Downloading Models (Recommended Method)</h3>
-<p><strong>Step 1: Open Download Tab</strong>
-1. SAM → Preferences → Local Models
-2. Click the <strong>Download</strong> tab</p>
-<p><strong>Step 2: Search for Models</strong>
-- Enter search terms (e.g., "Qwen2.5-Coder", "Llama-3", "Mistral")
-- Or browse using filters</p>
-<p><strong>Step 3: Apply Filters</strong>
-Choose from filter dropdown:
-- <strong>All Models</strong>: Shows GGUF and MLX models
-- <strong>GGUF</strong>: llama.cpp compatible models (works on all Macs)
-- <strong>MLX</strong>: Metal-optimized models (Apple Silicon only)
-- <strong>Q4</strong>: 4-bit quantized models (smaller size)
-- <strong>Q5</strong>: 5-bit quantized models (balanced)
-- <strong>Q8</strong>: 8-bit quantized models (highest quality)</p>
-<p><strong>Step 4: Check Context Window</strong>
-- Look for the context window specification in model details
-- <strong>SAM recommends 16k+ context window</strong> for full tool support
-- Models with less than 16k will have tools automatically disabled
-- Context window shown clearly in search results</p>
-<p><strong>Step 5: Download</strong>
-- Click <strong>Download</strong> button next to desired model
-- Progress bar shows download status
-- Multiple files downloaded automatically
-- Model appears in <strong>Installed</strong> tab when complete</p>
-<p><strong>Step 6: Use the Model</strong>
-- Go to any conversation
-- Click the model dropdown
-- Select your newly downloaded model
-- MLX models display as "MLX: Model Name"
-- GGUF models display as "GGUF: Model Name"</p>
-<h3 id="mlx-models-apple-silicon">MLX Models (Apple Silicon)</h3>
-<p><strong>Requirements</strong>:
-- Apple Silicon Mac (M1/M2/M3/M4)
-- macOS 14.0+
-- Metal-capable GPU</p>
-<p><strong>Downloading via SAM</strong> (see Download Tab section above) is the recommended method.</p>
-<p><strong>Manual Installation</strong> (optional):</p>
-<pre><code># Models are stored in:
-~/Library/Caches/sam/models/
-
-# To manually add a model:
-cd ~/Library/Caches/sam/models/
-git lfs install
-git clone https://huggingface.co/mlx-community/Qwen2.5-7B-Instruct-8bit
-</code></pre>
-
-<p><strong>Recommended Models</strong>:
-- <code>mlx-community/Qwen2.5-7B-Instruct-8bit</code> (16k context)
-- <code>mlx-community/Mistral-7B-Instruct-v0.3-8bit</code> (32k context)
-- <code>mlx-community/Meta-Llama-3-8B-Instruct-8bit</code> (8k context)</p>
-<p><strong>Performance</strong>:
-- Near-native speed with Metal acceleration
-- Per-conversation KV cache for 10x faster model switching
-- 8-bit: Best quality/size balance
-- 4-bit: Faster, more memory efficient</p>
-<p><strong>RAM Recommendations</strong>:
-- <strong>8GB RAM</strong>: 4B parameter models (Qwen3-4B)
-- <strong>16GB RAM</strong>: 7-8B parameter models (Qwen2.5-7B, Mistral-7B)
-- <strong>32GB+ RAM</strong>: 14B+ parameter models (Qwen3-14B, larger models)</p>
-<h3 id="gguf-models-all-macs">GGUF Models (All Macs)</h3>
-<p><strong>Requirements</strong>:
-- Any Mac (Intel or Apple Silicon)
-- macOS 14.0+</p>
-<p><strong>Downloading via SAM</strong> (see Download Tab section above) is the recommended method.</p>
-<p><strong>Manual Installation</strong> (optional):</p>
-<pre><code># Models are stored in:
-~/Library/Caches/sam/models/
-
-# To manually add a .gguf file:
-cd ~/Library/Caches/sam/models/
-wget https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q4_K_M.gguf
-</code></pre>
-
-<p><strong>Recommended Sources</strong>:
-- <a href="https://huggingface.co/TheBloke">TheBloke on Hugging Face</a></p>
-<p><strong>Quantization Levels</strong>:
-- <strong>Q2</strong>: Smallest size, lowest quality (not recommended)
-- <strong>Q4_K_M</strong>: Good balance of quality and size (recommended for most users)
-- <strong>Q5_K_M</strong>: Better quality, larger size
-- <strong>Q8</strong>: Best quality, closest to original model performance</p>
+<h2 id="web-search">Web Search</h2>
+<p><strong>Access</strong>: Preferences → <strong>Web Search</strong></p>
+<p>SAM's web tools are backed by opt-in search providers, each with its own enable switch - a provider never runs just because a key happens to exist:</p>
+<ul>
+<li><strong>DuckDuckGo</strong> - keyless Instant Answer API, always available</li>
+<li><strong>SerpAPI</strong> - API key stored in the macOS Keychain; choose an engine (google, bing, amazon, ebay, walmart, tripadvisor, yelp, google_news, google_images) and see plan usage in the pane</li>
+<li><strong>Keenable</strong> - opt-in hosted search with an API key</li>
+<li><strong>WebRouter</strong> - opt-in local CLI fronting ~30 search backends; point SAM at the executable path</li>
+</ul>
+<p>Google Custom Search and Bing Web Search were retired as direct providers (Google's Programmable Search JSON API shuts down 1 January 2027; Microsoft retired the Bing Search APIs in August 2025) - both remain reachable through SerpAPI engines.</p>
 <hr />
-<h2 id="personalities">Personalities</h2>
-<p>SAM includes a comprehensive personality system with built-in personalities organized into categories.</p>
-<p><strong>Access</strong>: SAM → Preferences (⌘,) → Personalities</p>
-<h3 id="default-personalities">Default Personalities</h3>
-<p><strong>General:</strong>
-- <strong>Assistant</strong> (default): Balanced, helpful, professional
-- <strong>Professional</strong>: Business communication with response frameworks
-- <strong>Coach</strong>: Supportive guidance and motivation</p>
-<p><strong>Creative &amp; Writing:</strong>
-- <strong>Muse</strong>: Brainstorming and ideation partner
-- <strong>Wordsmith</strong>: Encouraging writing assistant
-- <strong>Document Assistant</strong>: Document formatting and organization</p>
-<p><strong>Tech:</strong>
-- <strong>Tech Buddy</strong>: Friendly tech support for all levels
-- <strong>Tinkerer</strong>: Hands-on problem solver with community-first mentorship
-- <strong>Crusty Coder</strong>: Grumpy but brilliant senior developer
-- <strong>BOFH</strong>: The legendary Bastard Operator From Hell</p>
-<p><strong>Productivity:</strong>
-- <strong>Motivator</strong>: Productivity buddy for procrastination</p>
-<p><strong>Domain Experts:</strong>
-- <strong>Doctor</strong>: Clinical diagnostic methodology
-- <strong>Counsel</strong>: IRAC legal analysis framework
-- <strong>Finance Coach</strong>: Financial literacy guide
-- <strong>Trader</strong>: Options trading analyst
-- <strong>Scientist</strong>: Research and scientific methodology
-- <strong>Philosopher</strong>: Deep thinking and existential exploration</p>
-<p><strong>Fun &amp; Character:</strong>
-- <strong>Comedian</strong>: Comedy toolkit with techniques
-- <strong>Pirate</strong>: Yarr! Nautical adventure personality
-- <strong>Time Traveler</strong>: Temporal explorer from the future
-- <strong>Jester</strong>: Playful court entertainer</p>
-<h3 id="creating-custom-personalities">Creating Custom Personalities</h3>
+<h2 id="model-servers">Model Servers</h2>
+<p>SAM runs its models on external servers rather than bundling an inference engine. Point SAM at any OpenAI-compatible server - on this Mac or anywhere on your network - and the models that server exposes appear in the model picker.</p>
+<h3 id="remote-llama-cpp">Remote llama.cpp</h3>
+<p>The <strong>Remote llama.cpp</strong> provider connects to llama.cpp server instances and other OpenAI-compatible inference servers (text-generation-inference, vLLM, LM Studio). The API key is optional - unauthenticated local endpoints are the common case. SAM learns each server's context size by querying its <code>/v1/models</code> and <code>/props</code> endpoints.</p>
+<p><strong>Setup</strong>:</p>
 <ol>
-<li>Open Preferences → Personalities</li>
-<li>Click <strong>New Personality</strong></li>
-<li>Fill in:</li>
-<li><strong>Name</strong>: Display name for the personality</li>
-<li><strong>Description</strong>: Short description (shown in tooltips)</li>
-<li><strong>Traits</strong>: Select personality traits from categories (tone, formality, verbosity, humor, teachingStyle)</li>
-<li><strong>Custom Instructions</strong>: Detailed behavior instructions</li>
-<li>Click <strong>Create Personality</strong></li>
+<li>Start any OpenAI-compatible server (for example <code>llama-server -m your-model.gguf --port 8080</code>)</li>
+<li>In SAM: Preferences → <strong>Remote Providers</strong> → click <strong>Add Provider</strong></li>
+<li>Select <strong>Remote llama.cpp</strong> from the provider type dropdown</li>
+<li>Enter the server URL and click <strong>Save Provider</strong></li>
 </ol>
-<p><strong>Custom Instructions Example:</strong></p>
-<pre><code>You are a senior Swift developer specializing in iOS and macOS.
-Always suggest modern Swift patterns (async/await, SwiftUI).
-Avoid deprecated APIs and explain technical decisions briefly.
-Prefer value types over reference types when appropriate.
-</code></pre>
-
-<h3 id="setting-default-personality">Setting Default Personality</h3>
-<ol>
-<li>Open Preferences → Personalities</li>
-<li>Find the <strong>"Default for New Conversations"</strong> dropdown at the top</li>
-<li>Select your preferred personality from the dropdown</li>
-<li>New conversations will use this personality automatically</li>
-</ol>
-<h3 id="per-conversation-selection">Per-Conversation Selection</h3>
-<p>Each conversation can use a different personality:
-1. Open conversation
-2. Click personality selector in header
-3. Choose from list (grouped by category)
-4. Personality takes effect immediately</p>
-<h3 id="managing-personalities">Managing Personalities</h3>
-<p><strong>Edit</strong>: Select personality → Modify fields → Save
-<strong>Delete</strong>: Select custom personality → Click Delete (cannot delete defaults)
-<strong>Reset</strong>: Delete all custom to restore defaults only</p>
+<h3 id="which-servers-work">Which Servers Work</h3>
+<ul>
+<li><strong>On this Mac:</strong> llama.cpp or Splash, oMLX, LM Studio, vLLM, text-generation-webui - any OpenAI-compatible server</li>
+<li><strong>On another machine:</strong> llama.cpp, Strata, gufo, or Halogen</li>
+<li><strong>Anything else OpenAI-compatible:</strong> add it as a <strong>Custom</strong> provider (this is how local Ollama is reached - the built-in Ollama provider points at Ollama Cloud)</li>
+</ul>
+<h3 id="your-model-files">Your Model Files</h3>
+<p>Models you downloaded in older SAM versions are still on disk at <code>~/Library/Caches/sam/models/</code>. Serve them with your own llama.cpp server and SAM will pick them up from the server's model list.</p>
+<h3 id="provider-display-names">Provider Display Names</h3>
+<p>Running two servers of the same type? Give each provider its own display name in the provider sheet - the model picker shows the name you configured, so "llama.cpp (Studio)" and "llama.cpp (Deck)" stay easy to tell apart.</p>
 <hr />
 <h2 id="shared-topics">Shared Topics</h2>
 <h3 id="creating-topics">Creating Topics</h3>
@@ -377,10 +238,9 @@ Prefer value types over reference types when appropriate.
 <p>Per-conversation controls live in the bottom toolbar below the text input. The toolbar is divided into pickers (left) and controls (right).</p>
 <p><strong>Model Selection</strong>:
 - Use the <strong>Model Picker</strong> (leftmost item) to select a different model - switch mid-conversation and it applies to future messages only
-- For local models, Load/Eject buttons appear next to the picker</p>
-<p><strong>System Prompt &amp; Personality</strong>:
-- The <strong>System Prompt Picker</strong> selects the active system prompt (visible when prompts are configured for the working directory)
-- The <strong>Personality Picker</strong> controls SAM's communication style</p>
+- Model servers manage their own models, so the picker lists whatever your configured providers expose</p>
+<p><strong>System Prompt</strong>:
+- The <strong>System Prompt Picker</strong> selects the active system prompt and controls SAM's communication style (visible when prompts are configured for the working directory)</p>
 <p><strong>Settings Popover</strong> (sliders icon - right side of toolbar):
 - All sampling parameters: Temperature, Top-P, Repetition Penalty, Max Tokens, Context
 - Feature toggles: <strong>Reasoning</strong>, <strong>Tools</strong> (or press T)
@@ -406,11 +266,10 @@ Prefer value types over reference types when appropriate.
 - Maximum response length
 - Configurable based on your needs
 - Uses model defaults when not specified</p>
-<p><strong>Context Size</strong> (YaRN Profiles):
-- <strong>Default</strong>: Low scaling for regular conversations
-- <strong>Extended</strong>: Medium scaling for longer conversations
-- <strong>Universal</strong>: High scaling for large documents (default)
-- <strong>Mega</strong>: Enterprise scaling for massive documents</p>
+<p><strong>Context Window</strong>:
+- A slider in the advanced parameters popover caps how much of the model's window SAM uses
+- Defaults to the window size the server reports (Remote llama.cpp servers advertise theirs via <code>/v1/models</code> and <code>/props</code>)
+- Moving the slider records a user override; the cap never exceeds what the model reports</p>
 <h3 id="tool-configuration">Tool Configuration</h3>
 <p><strong>Advanced Tools</strong>:
 - Enable: Full operations allowed
@@ -432,18 +291,8 @@ Prefer value types over reference types when appropriate.
 <hr />
 <h2 id="system-prompts">System Prompts</h2>
 <h3 id="built-in-prompts">Built-in Prompts</h3>
-<p><strong>General Assistant</strong>:
-- Default balanced assistant
-- Good for all tasks</p>
-<p><strong>Code Expert</strong>:
-- Specialized for programming
-- Emphasizes best practices</p>
-<p><strong>Research Assistant</strong>:
-- Optimized for research
-- Comprehensive analysis</p>
-<p><strong>Creative Writer</strong>:
-- Enhanced creativity
-- Storytelling focus</p>
+<p><strong>SAM Default</strong> is the built-in system prompt - a deliberately minimal, seven-component prompt (Current Date Context, Core Identity, Effort Proportionality, Tool Usage, Workflow Loop, Safety, Data Integrity). Everything else you create yourself.</p>
+<p>Need building blocks? The <strong>prompt component library</strong> ships ready-made role and behavior components - Software Engineer, Data Analyst, Creative Writer, Teacher, tone presets like Casual &amp; Friendly or Concise, and habits like "Always Include Code Examples" - that you can browse and add to your own prompt configurations.</p>
 <h3 id="custom-prompts">Custom Prompts</h3>
 <p><strong>Create</strong>:
 1. Preferences → System Prompts
@@ -464,11 +313,11 @@ Focus on clean, maintainable code following PEP 8.
 <h3 id="mini-prompts">Mini Prompts</h3>
 <p><strong>Purpose</strong>: Quick prompt snippets for workflows</p>
 <p><strong>Create</strong>:
-1. Preferences → Mini Prompts
+1. Open the <strong>Custom Instructions</strong> panel (sidebar button in the conversation toolbar)
 2. Click "+"
-3. Enter keyword and content
+3. Enter name and content
 4. Save</p>
-<p><strong>Use</strong>: Type keyword in conversation</p>
+<p><strong>Use</strong>: Toggle mini-prompts on/off per conversation - enabled snippets are injected into your messages automatically.</p>
 <p><strong>Example</strong>:
 - Keyword: <code>review</code>
 - Content: "Review this code for security issues, performance, and maintainability."</p>
@@ -517,8 +366,7 @@ Focus on clean, maintainable code following PEP 8.
 - Auto-cleanup: Old memories pruned
 - Cache size: Configurable</p>
 <p><strong>Context Management</strong>:
-- Auto-pruning at 70% token limit
-- YaRN compression configurable
+- Auto-compaction at 75% of the model's context window
 - Cache conversation context</p>
 <hr />
 <h2 id="troubleshooting-configuration">Troubleshooting Configuration</h2>

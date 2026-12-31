@@ -29,7 +29,7 @@
 <p><strong>What's covered:</strong>
 - System requirements and prerequisites
 - Dependency installation (Xcode, Homebrew, build tools)
-- Git submodule setup
+- Dependency resolution (Swift Package Manager)
 - Building debug and release versions
 - Common build problems and solutions
 - Running and testing your build</p>
@@ -67,7 +67,7 @@ sudo ./install.sh
 <ul>
 <li><strong>macOS 14+</strong> (project <code>Package.swift</code> targets macOS 14.0)</li>
 <li><strong>Xcode</strong> (full app installed, preferred) OR at minimum Xcode Command Line Tools</li>
-<li><strong>Apple Silicon</strong> (arm64) recommended for best MLX performance; build scripts currently target <code>arm64</code></li>
+<li><strong>Apple Silicon</strong> (arm64) recommended; build scripts currently target <code>arm64</code></li>
 </ul>
 <h2 id="prerequisites-tools">Prerequisites (tools)</h2>
 <p>Install these tools if you haven't already.</p>
@@ -114,41 +114,16 @@ clang++ --version
 - If the command fails, ensure you've opened Xcode at least once and accepted the license
 - The download requires an active internet connection
 - On some systems, you may need to restart Xcode after installation</p>
-<h2 id="git-submodules">Git submodules</h2>
-<p>The project depends on <code>external/llama.cpp</code> (and possibly other externals).</p>
-<p><strong>Option 1: Clone with submodules (recommended):</strong></p>
-<pre><code>git clone https://github.com/SyntheticAutonomicMind/SAM.git --recursive
+<h2 id="dependencies">Dependencies</h2>
+<p>SAM is a plain Swift Package - no git submodules and no bundled inference engine. SAM reaches every model over HTTP, so there is nothing to compile from <code>external/</code>.</p>
+<pre><code>git clone https://github.com/SyntheticAutonomicMind/SAM.git
 cd SAM
+swift package resolve
 </code></pre>
 
-<p><strong>Option 2: Initialize submodules after cloning:</strong></p>
-<pre><code>git submodule update --init --recursive
-</code></pre>
+<p>The Swift Package Manager dependencies are swift-crypto, swift-log, SQLite.swift, swift-markdown, ZIPFoundation, and Sparkle (automatic updates). Make sure your network allows fetching GitHub packages.</p>
 
-<p>If the submodule update fails behind a proxy, ensure your Git credentials and proxy settings are correct.</p>
-<pre><code>You can also run `swift build` or `swift test` to exercise Swift targets directly.
-
-## Building llama.cpp (required binary target)
-
-The `Makefile` runs `scripts/build-llama-macos.sh` which requires:
-
-- cmake
-- xcodebuild
-- libtool
-- dsymutil
-- clang (from Xcode)
-
-When you run `make build-debug`, the first step is the `llamacpp` target which runs that script. If that script fails with the CMake compiler error, follow the Xcode / Command Line Tools steps above.
-
-If you prefer to run the builder manually for debugging:
-
-```bash
-cd external/llama.cpp
-./scripts/build-llama-macos.sh
-# or: bash scripts/build-llama-macos.sh
-</code></pre>
-
-<p>Watch the output for missing tool names. The script explicitly checks for <code>cmake</code>, <code>xcodebuild</code>, <code>libtool</code>, and <code>dsymutil</code>.</p>
+<p>You can also run <code>swift build</code> or <code>swift test</code> to exercise Swift targets directly.</p>
 <h2 id="build-flow-recommended-steps">Build Flow (Recommended Steps)</h2>
 <ol>
 <li>Navigate to the repository root:</li>
@@ -157,14 +132,14 @@ cd external/llama.cpp
 </code></pre>
 
 <ol>
-<li>Initialize submodules and fetch Swift packages:</li>
+<li>Fetch Swift packages:</li>
 </ol>
-<pre><code>git submodule update --init --recursive
+<pre><code>cd SAM
 swift package resolve
 </code></pre>
 
 <ol>
-<li>Build the debug version (this builds llama.cpp first):</li>
+<li>Build the debug version:</li>
 </ol>
 <pre><code>make build-debug
 </code></pre>
@@ -202,11 +177,9 @@ export CXX=clang++
 make build-debug
 </code></pre>
 
-<h3 id="2-submodule-missing">2. Submodule Missing</h3>
-<p><strong>Error</strong>: llama.cpp not found</p>
-<p><strong>Fix</strong>:</p>
-<pre><code>git submodule update --init --recursive
-</code></pre>
+<h3 id="2-metal-toolchain">2. Metal Toolchain Not Mounted</h3>
+<p><strong>Error</strong>: "unable to spawn process .../metal" on the first build after a reboot</p>
+<p><strong>Fix</strong>: macOS mounts the Metal compiler cryptex lazily. Re-run the build - <code>make</code> calls <code>scripts/check-metal-toolchain.sh</code>, which re-plans the mount and retries.</p>
 
 <h3 id="3-swift-package-resolution-errors">3. Swift Package Resolution Errors</h3>
 <p><strong>Error</strong>: SPM network errors or package resolution failures</p>
@@ -236,8 +209,7 @@ xcode-select -p
 clang --version
 cmake --version
 
-# 2. Initialize repo
-git submodule update --init --recursive
+# 2. Fetch packages
 swift package resolve
 
 # 3. Build debug
@@ -249,8 +221,7 @@ make build-debug
 
 <h2 id="notes-and-caveats">Notes and caveats</h2>
 <ul>
-<li>The llama.cpp build in <code>scripts/build-llama-macos.sh</code> intentionally builds arm64-only frameworks for Apple Silicon. If you need x86_64 support, you'll need to adapt the script and pass <code>-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"</code> and build both architectures.</li>
-<li>MLX integration requires the <code>mlx-swift</code> SPM package; make sure your network allows fetching GitHub packages.</li>
+<li>Build scripts target arm64. If you need x86_64 support, you'll need to adapt the build settings for both architectures.</li>
 <li>If you require reproducible CI builds, pin package versions in <code>Package.resolved</code> and install Homebrew packages as part of the CI image.</li>
 </ul>
 <hr />

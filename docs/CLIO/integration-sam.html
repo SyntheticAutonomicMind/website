@@ -97,7 +97,7 @@
 <p>CLIO's Long-Term Memory (<code>.clio/ltm.json</code>) stores patterns learned while developing SAM:</p>
 <ul>
 <li>Swift/SwiftUI patterns specific to SAM's architecture</li>
-<li>Provider integration patterns (MLX, GGUF, cloud APIs)</li>
+<li>Provider integration patterns (local model servers, cloud APIs)</li>
 <li>YaRN context management implementation details</li>
 <li>Voice interface integration patterns</li>
 </ul>
@@ -164,14 +164,14 @@
 
 <h2 id="technical-integration">Technical Integration</h2>
 <h3 id="provider-consistency">Provider Consistency</h3>
-<p>Both tools support the same AI providers:</p>
+<p>Both tools speak to the same kinds of AI providers:</p>
 <ul>
-<li>GitHub Copilot, OpenAI, Anthropic (via Copilot/OpenRouter)</li>
-<li>Google Gemini, DeepSeek, MiniMax</li>
-<li>Local: MLX (SAM), llama.cpp (both), LM Studio (both)</li>
+<li>GitHub Copilot, OpenAI, Anthropic</li>
+<li>Google Gemini, DeepSeek, MiniMax, OpenRouter, and more</li>
+<li>Local model servers: llama.cpp, LM Studio, gufo - any OpenAI-compatible server</li>
 <li>Custom OpenAI-compatible endpoints</li>
 </ul>
-<p>Configure once, use in both tools.</p>
+<p>Point both tools at the same local server and they share the same models.</p>
 
 <h2 id="see-also">See Also</h2>
 <ul>

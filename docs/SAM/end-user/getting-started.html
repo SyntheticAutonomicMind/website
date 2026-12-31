@@ -59,8 +59,8 @@
 - Google Gemini API key - Gemini models
 - DeepSeek API key - DeepSeek models</p>
 <p><strong>For local models (optional)</strong>:
-- Apple Silicon Mac (M1/M2/M3/M4) - MLX models
-- Any Mac (Intel or Apple Silicon) - GGUF models via llama.cpp</p>
+- Any OpenAI-compatible model server - llama.cpp, LM Studio, vLLM, and others
+- The server can run on this Mac or anywhere on your network</p>
 <hr />
 <h2 id="installation">Installation</h2>
 <h3 id="method-1-download-pre-built-app-recommended">Method 1: Download Pre-built App (Recommended)</h3>
@@ -101,8 +101,8 @@ If you get a "damaged app" error, remove the quarantine attribute:</p>
 git clone https://github.com/SyntheticAutonomicMind/SAM.git
 cd SAM
 
-# Initialize submodules (llama.cpp for local models)
-git submodule update --init --recursive
+# Fetch Swift packages
+swift package resolve
 
 # Build debug version (faster, includes debug symbols)
 make build-debug
@@ -139,28 +139,27 @@ open .build/Build/Products/Release/SAM.app
 - Frontier-class reasoning out of the box
 - Quick setup with minimal downloads
 - Requires API key (or GitHub authentication for Copilot)</p>
-<p><strong>Path 2: Download Local Model</strong> (Best for privacy)
-- Run AI models privately on your Mac
+<p><strong>Path 2: Connect a Local Server</strong> (Best for privacy)
+- Point SAM at a model server on this Mac or your network
 - 100% private and offline operation
 - No API costs or usage limits
-- Apple Silicon optimized (MLX) or works on any Mac (GGUF)</p>
+- Your server, your model</p>
 <p><strong>What the wizard does:</strong>
-- <strong>Smart Recommendations</strong>: Suggests models based on your Mac's RAM (8GB → Qwen3-4B, 16GB → Qwen3-8B, 32GB+ → larger models)
-- <strong>Direct Downloads</strong>: Download local models from HuggingFace with progress tracking
-- <strong>Provider Setup</strong>: Opens preferences for cloud provider configuration
-- <strong>Automatic Completion</strong>: Closes automatically when configuration is complete</p>
+- <strong>Two Paths</strong>: Use Cloud AI, or Connect a Local Server
+- <strong>Cloud Setup</strong>: Choose a provider and configure API access
+- <strong>Local Server Setup</strong>: Give SAM the server URL (for example <code>http://localhost:8080/v1</code>) and the model name the server lists
+- <strong>Provider Setup</strong>: Opens preferences for cloud provider configuration</p>
 <h3 id="choose-your-path">Choose Your Path</h3>
 <p><strong>Quick Start: Cloud Provider</strong>
 - Fast to set up
 - Access to latest models (GPT-4, Claude, Gemini, etc.)
 - Requires API key from provider
 - → Continue to <a href="#configuring-ai-providers">Configuring AI Providers</a></p>
-<p><strong>Privacy-First: Local Model</strong>
+<p><strong>Privacy-First: Local Server</strong>
 - No API keys needed
 - Works completely offline
-- RAM-based model recommendations
-- Direct downloads with progress indicators
-- → See <a href="#using-local-models">Using Local Models</a> below</p>
+- SAM is the client - the server hosts the model
+- → See <a href="#using-local-models">Using Local Model Servers</a> below</p>
 <hr />
 <h2 id="your-first-conversation">Your First Conversation</h2>
 <p>Ready to chat with SAM? Let's send your first message!</p>
@@ -168,21 +167,16 @@ open .build/Build/Products/Release/SAM.app
 <p>SAM automatically creates a "New Conversation" when you first launch it. You can also create new conversations anytime:
 - Click the <strong>"+"</strong> button in the sidebar
 - Press <strong>⌘ + N</strong> (keyboard shortcut)</p>
-<h3 id="step-2-select-a-model-and-personality">Step 2: Select a Model and Personality</h3>
+<h3 id="step-2-select-a-model">Step 2: Select a Model</h3>
 <p>Choose a model from the dropdown at the top of the conversation:</p>
 <p><strong>Cloud Provider (OpenAI)</strong>:
 - <code>gpt-4</code> - Best quality (slower, costs more)
 - <code>gpt-3.5-turbo</code> - Good quality (faster, costs less)</p>
-<p><strong>Local Model</strong>:
-- Select your downloaded model
-- Listed by name and provider (MLX/GGUF)</p>
-<p><strong>Select a Personality</strong> (Optional):
-Click the personality selector next to the model picker:
-- <strong>Assistant</strong> (default): Balanced, helpful, professional
-- <strong>Tinkerer</strong>: Hands-on problem solver with community-first mentorship
-- <strong>Wordsmith</strong>: Encouraging writing assistant for prose and documentation
-- <strong>Muse</strong>: Brainstorming and creative ideation
-- And 20 more specialized personalities</p>
+<p><strong>Local Server Model</strong>:
+- Select the model your server exposes
+- Listed by name and the provider it came from</p>
+<p><strong>Set a System Prompt</strong> (Optional):
+Click the system prompt picker next to the model picker to change SAM's communication style. <strong>SAM Default</strong> is the built-in prompt; create your own variations in Preferences.</p>
 <h3 id="step-3-send-your-first-message">Step 3: Send Your First Message</h3>
 <p>Type a message in the input field at the bottom and press Enter:</p>
 <p><strong>Example First Message</strong>:</p>
@@ -274,71 +268,40 @@ Click the paperclip button in the chat input area, select a file (PDF, text, cod
 2. Go to Preferences → <strong>Remote Providers</strong> → click <strong>Add Provider</strong>
 3. Select <strong>Custom</strong> (OpenAI-compatible endpoint), configure base URL and key</p>
 <hr />
-<h2 id="using-local-models">Using Local Models</h2>
-<p>For complete privacy and offline operation, use local models. SAM provides a comprehensive interface for managing local models.</p>
-<h3 id="local-models-preferences">Local Models Preferences</h3>
-<p>Open <strong>SAM → Preferences → Local Models</strong> to access the 3-tab interface:</p>
-<p><strong>Installed Models Tab</strong>
-- View all downloaded models (GGUF, MLX)
-- Filter by type: All, GGUF, or MLX
-- Sort by name, size, or date added
-- See model details: size, type, context window
-- Remove models you no longer need</p>
-<p><strong>Download Tab</strong>
-- Search up to 100 models from HuggingFace
-- Filter by type: All, GGUF, MLX, Q4, Q5, Q8
-- See context window requirements (SAM recommends 16k+ for full tool support)
-- Click <strong>Download</strong> to install directly with progress tracking
-- Models automatically appear in Installed tab when complete</p>
-<p><strong>Settings Tab</strong>
-- View storage location and disk usage
-- Configure model optimization settings
-- Quick access to model directories</p>
-<h3 id="downloading-models-via-sam-recommended">Downloading Models via SAM (Recommended)</h3>
-<p><strong>Step 1: Open Local Models Preferences</strong>
-1. Go to <strong>SAM → Preferences → Local Models</strong>
-2. Click the <strong>Download</strong> tab</p>
-<p><strong>Step 2: Search for Models</strong>
-- Search by name (e.g., "Qwen2.5-Coder", "Llama-3", "Mistral")
-- Or browse by filter: All Models, GGUF, MLX, Q4/Q5/Q8
-- Up to 100 results displayed per search</p>
-<p><strong>Step 3: Check Context Window</strong>
-- Look for models with 16k+ context window
-- Models with less than 16k will have tools automatically disabled
-- Context window shown in model details</p>
-<p><strong>Step 4: Download</strong>
-- Click <strong>Download</strong> button next to the model
-- Progress bar shows download status
-- Model appears in <strong>Installed</strong> tab when complete</p>
-<p><strong>Step 5: Use the Model</strong>
-- Select your model from the model dropdown in any conversation
-- MLX models show as "MLX: Model Name"
-- GGUF models show as "GGUF: Model Name"</p>
-<h3 id="manual-model-installation">Manual Model Installation</h3>
-<p>If you prefer to download models manually:</p>
-<p><strong>MLX Models (Apple Silicon Only)</strong></p>
-<pre><code># Create directory
-mkdir -p ~/Library/Caches/sam/models/
-
-# Download from HuggingFace
-cd ~/Library/Caches/sam/models/
-git lfs install
-git clone https://huggingface.co/mlx-community/Qwen2.5-7B-Instruct-8bit
+<h2 id="using-local-models">Using Local Model Servers</h2>
+<p>SAM doesn't bundle an inference engine - it's a client for model servers. Run any OpenAI-compatible server and point SAM at it, for complete privacy and offline operation.</p>
+<h3 id="adding-a-server">Adding a Server</h3>
+<p><strong>Step 1: Start a Server</strong>
+Run a server that hosts your model - for example:</p>
+<pre><code># llama.cpp server with a GGUF model
+llama-server -m ~/models/qwen2.5-7b-instruct-q4_k_m.gguf --port 8080
 </code></pre>
 
-<p><strong>GGUF Models (All Macs)</strong></p>
-<pre><code># Create directory
-mkdir -p ~/Library/Caches/sam/models/
+<p><strong>Step 2: Add the Provider</strong>
+1. Go to <strong>SAM → Preferences → Remote Providers</strong>
+2. Click <strong>Add Provider</strong>
+3. Select <strong>Remote llama.cpp</strong> (for llama-server and friends) or <strong>Custom</strong> (for any other OpenAI-compatible endpoint)
+4. Enter the server URL, for example <code>http://localhost:8080/v1</code> - the API key is optional
+5. Click <strong>Save Provider</strong></p>
 
-# Download model file
-cd ~/Library/Caches/sam/models/
-wget https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q4_K_M.gguf
-</code></pre>
+<p><strong>Step 3: Use the Model</strong>
+- Pick the server's model from the model picker in any conversation
+- SAM learns the model's context window from the server automatically</p>
+
+<h3 id="which-servers-work">Which Servers Work</h3>
+<ul>
+<li><strong>On this Mac:</strong> llama.cpp or Splash, oMLX, LM Studio, vLLM, text-generation-webui - anything speaking the OpenAI chat-completions API</li>
+<li><strong>On another machine:</strong> llama.cpp, Strata, gufo, or Halogen - enter the machine's address in the server URL</li>
+</ul>
+
+<h3 id="your-model-files">Your Model Files</h3>
+<p>Models downloaded by older SAM versions live in <code>~/Library/Caches/sam/models/</code>. Point your own llama.cpp server at that directory to keep serving them.</p>
 
 <p><strong>Model Recommendations by RAM:</strong>
 - <strong>8GB RAM</strong>: Qwen3-4B, small 4-bit quantized models
 - <strong>16GB RAM</strong>: Qwen3-8B, Mistral-7B Q4/Q5
 - <strong>32GB+ RAM</strong>: Qwen3-14B, Llama-3-13B, larger models</p>
+
 <p><strong>Quantization Guide:</strong>
 - <strong>Q4_K_M</strong>: Good balance of quality and size (recommended for most users)
 - <strong>Q5_K_M</strong>: Better quality, larger size
@@ -361,13 +324,13 @@ wget https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/
 <li><strong>Search Field</strong>: Find conversations by title or content</li>
 <li><strong>Global Search (F)</strong>: Press F to search across all conversations for specific messages or content</li>
 </ul>
-<h3 id="model-and-personality-selection">Model and Personality Selection</h3>
+<h3 id="model-and-prompt-selection">Model and Prompt Selection</h3>
 <p>The bottom toolbar sits below the text input and is divided into two sides:</p>
 <p><strong>Left side - Pickers:</strong></p>
 <ul>
-<li><strong>Model Picker</strong>: Choose from cloud providers (OpenAI, GitHub Copilot, DeepSeek) or local models (MLX, GGUF). When a local model is selected, Load/Eject buttons appear here too.</li>
+<li><strong>Model Picker</strong>: Choose from your configured providers - cloud services and model servers alike. Two servers of the same type are told apart by the provider display name you configured.</li>
 <li><strong>System Prompt Picker</strong>: Select a system prompt for this conversation (only shown when prompts are configured for the working directory)</li>
-<li><strong>Personality Picker</strong>: Choose a personality to shape SAM's communication style</li>
+<li><strong>System Prompt Picker</strong>: Shape SAM's communication style per conversation</li>
 </ul>
 <p><strong>Right side - Controls:</strong></p>
 <ul>

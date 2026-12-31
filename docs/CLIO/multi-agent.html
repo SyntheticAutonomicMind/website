@@ -27,7 +27,7 @@
 <p class="lead">Parallel AI agents working together on complex tasks</p>
 
 <h2>Overview</h2>
-<p>CLIO supports spawning multiple AI agents that work in parallel on the same codebase without conflicts. This enables:</p>
+<p>CLIO coordinates two kinds of helpers. <strong>Sub-agents</strong> are other CLIO processes this session spawns to work in parallel on the same codebase. <strong>Bus peers</strong> are external AI processes - not CLIO sub-agents - that this session talks to over the <a href="#inter-agent-bus">inter-agent bus</a>. Sub-agent coordination enables:</p>
 <ul>
     <li>Parallel task execution</li>
     <li>File locking to prevent concurrent edits</li>
@@ -138,6 +138,37 @@
     <li>Broadcast important context to all agents</li>
     <li>Use discoveries to share findings across agents</li>
 </ul>
+
+<h2 id="inter-agent-bus">Inter-Agent Bus</h2>
+<p>The inter-agent bus connects a CLIO session to <strong>external peer agents</strong> over HTTP - AI processes that are not CLIO sub-agents. A peer is a participant on the bus, not a process this session spawned, so peers and sub-agents live in separate namespaces.</p>
+
+<h3>How It Works</h3>
+<p>Messages travel as a plain JSON envelope (<code>id</code>, <code>from</code>, <code>to</code>, <code>text</code>, <code>sent_at</code>, <code>in_reply_to</code>, <code>thread</code>, <code>kind</code>). A service runs beside the session - one per active session, the same pattern as the coordination broker. Inbound messages land in a durable store and are relayed to the session as a peer message; outbound messages are delivered or retried with backoff. In short: <strong>the store is the record; the wire is best-effort</strong>.</p>
+<p>Message <code>kind</code> values describe what a message needs: <code>message</code>, <code>informational</code>, <code>guidance</code>, <code>question</code>, <code>completion</code>, <code>blocked</code>, and <code>ack</code>. Any peer that can POST this shape to an inbox and check a bearer token can join a CLIO bus.</p>
+
+<h3>Connecting</h3>
+<p>Connecting is explicit. Configuring the bus (<code>bus_enabled</code>) is not the same as joining it. A session joins when:</p>
+<ul>
+    <li>The project's <code>.clio/bus.json</code> sets <code>connect: true</code> (persisted, project-scoped - set by <code>/bus connect --persist</code>), or</li>
+    <li>The session asks for it with the <code>--bus-connect</code> flag (session-only) or <code>/bus connect</code> (this session only).</li>
+</ul>
+<p>Two config scopes exist: global <code>bus_*</code> keys and the project file, with the project file winning. Keys include <code>bus_identity</code>, <code>bus_listen</code> (default <code>127.0.0.1:8199</code>), <code>bus_token_env</code> (default <code>CLIO_BUS_TOKEN</code>), and <code>bus_peers</code>.</p>
+
+<h3>The /bus Command</h3>
+<pre><code>: /bus status                  # Identity, listen address, peers, traffic
+: /bus join &lt;peer&gt; [url]       # Join the bus and add a peer
+: /bus peers                   # List peers and their live state
+: /bus send &lt;peer&gt; &lt;text&gt;      # Send one message now
+: /bus inbox [n]               # Recent inbound messages
+: /bus ack &lt;id&gt;                # Send a short threaded ack back
+: /bus history [peer] [n]      # Recent traffic, both directions
+: /bus leave                   # Stop the bus service for this session</code></pre>
+
+<h3>The bus_operations Tool</h3>
+<p>The model-facing side is the <code>bus_operations</code> tool group, registered when the bus is connected. Its callables are <code>bus_send</code>, <code>bus_inbox</code>, <code>bus_acknowledge</code>, <code>bus_history</code>, <code>bus_status</code>, and <code>bus_peers</code>.</p>
+
+<h3>Plugin Bus Profiles</h3>
+<p>A <strong>bus profile</strong> describes a kind of peer so onboarding is one command instead of a hand-written config entry. Profiles come from plugins and carry a default URL, token environment variable, inbox/view paths, and a setup snippet the user pastes on the peer's side. With no plugin installed, only the generic <code>http-inbox</code> profile is available.</p>
 
 <h2>Next Steps</h2>
 <ul>

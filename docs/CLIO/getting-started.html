@@ -95,6 +95,25 @@ clio --resume
 # Or use slash command
 : /quit</code></pre>
 
+<h2>Command-Line Options</h2>
+<p>Common flags when launching CLIO:</p>
+<pre><code>clio --new                       # Start a fresh session
+clio --resume                    # Resume the last session
+clio --model <name>              # Choose the model for this run
+clio --temperature 0.2           # Sampling for this run (not persisted)
+clio --top-p 0.9 --top-k 40      # (also --min-p, --presence-penalty, --repetition-penalty)
+clio --chat                      # Conversational mode with a restricted, sandboxed tool set
+clio --enable none               # Tool-less session (comma-separated tool groups, or 'none')</code></pre>
+
+<h3>Sandbox Flags</h3>
+<p>CLIO can confine a session's file access:</p>
+<ul>
+    <li><code>--sandbox</code> - Restrict file access to the project directory. Terminal commands and write tools are blocked; reads stay inside the project.</li>
+    <li><code>--sandbox-os-confined</code> - Under <code>--sandbox</code>, re-allow terminal and write tools because the process is <em>already</em> confined by an OS sandbox (container, bubblewrap, sandbox-exec). Per-path containment still applies.</li>
+    <li><code>--sandbox-os</code> - Re-exec CLIO inside an OS sandbox (bubblewrap on Linux, sandbox-exec on macOS) and enable <code>--sandbox</code>. Network scope is set with <code>--sandbox-net</code> (<code>none</code>, <code>loopback</code>, <code>model</code> (default), <code>all</code>).</li>
+</ul>
+<p>Unrecognized flags are rejected at startup rather than silently ignored.</p>
+
 <h2>Next Steps</h2>
 <ul>
     <li><a href="tools-reference.html">Tools Reference</a> - Learn what CLIO can do</li>

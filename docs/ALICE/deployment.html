@@ -27,14 +27,14 @@
 <p class="lead">Deploy ALICE in production environments</p>
 
 <h2>Production Setup</h2>
-<p>ALICE can run as a systemd service for automatic startup and management.</p>
+<p>ALICE can run as a systemd service for automatic startup and management. The installer leaves the service installed but disabled by default - start and enable it when you are ready.</p>
 
 <h3>Linux/Debian</h3>
 <p>Use the included installer script:</p>
 <pre><code>sudo ./scripts/install.sh</code></pre>
 
 <h3>SteamOS/Steam Deck</h3>
-<p>Use the SteamOS-specific installer:</p>
+<p>Use the SteamOS-specific installer. It installs a user-level systemd service (also disabled by default):</p>
 <pre><code>./scripts/install_steamos.sh</code></pre>
 
 <h2>Service Management</h2>

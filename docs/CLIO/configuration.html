@@ -41,8 +41,8 @@
 : /api set provider openai            # Use OpenAI
 : /api set provider anthropic         # Use Anthropic Claude
 : /api set provider deepseek          # Use DeepSeek
-: /api set provider llama.cpp           # Use local llama.cpp
-: /api set provider sam               # Use local SAM
+: /api set provider llama.cpp         # Use local llama.cpp server
+: /api set provider gufo              # Use local gufo server
 
 : /api set model gpt-4o               # Set specific model
 : /api set key YOUR_API_KEY           # Set API key (not needed for GitHub Copilot)
@@ -68,7 +68,7 @@ This is a Python Django project.
 <p>Configure session defaults:</p>
 <ul>
     <li><strong>Max tokens:</strong> Control context window size</li>
-    <li><strong>Temperature:</strong> Adjust creativity (0.0-1.0)</li>
+    <li><strong>Temperature:</strong> Adjust creativity (0-2; leave unset to use the provider's default)</li>
     <li><strong>Tool timeout:</strong> Set command execution limits</li>
 </ul>
 
@@ -91,18 +91,33 @@ dist/
         <td>Display current configuration</td>
     </tr>
     <tr>
+        <td><code>/config set &lt;key&gt; &lt;value&gt;</code></td>
+        <td>Set a configuration value (saved immediately)</td>
+    </tr>
+    <tr>
         <td><code>/config save</code></td>
-        <td>Save configuration to disk</td>
+        <td>Save UI state: working directory, style, theme</td>
     </tr>
     <tr>
-        <td><code>/config reset</code></td>
-        <td>Reset to defaults</td>
+        <td><code>/config load</code></td>
+        <td>Reload configuration from disk</td>
     </tr>
     <tr>
-        <td><code>/config edit</code></td>
-        <td>Open config in $EDITOR</td>
+        <td><code>/config workdir [path]</code></td>
+        <td>Get or set the working directory for this session</td>
+    </tr>
+    <tr>
+        <td><code>/config loglevel [level]</code></td>
+        <td>Get or set the log level</td>
     </tr>
 </table>
+
+<h3>Sandbox and Bus Configuration</h3>
+<p>Two feature areas have their own configuration keys:</p>
+<ul>
+    <li><strong>Sandbox</strong> - <code>--sandbox</code> is runtime-only and not persisted. See <a href="getting-started.html">Getting Started</a> for the sandbox flags.</li>
+    <li><strong>Inter-agent bus</strong> - global <code>bus_*</code> keys (<code>bus_enabled</code>, <code>bus_identity</code>, <code>bus_listen</code>, <code>bus_token_env</code>, <code>bus_peers</code>) plus a per-project <code>.clio/bus.json</code> that overrides them. A project file with <code>connect: true</code> joins the bus automatically.</li>
+</ul>
 
 <h2>Environment Variables</h2>
 <pre><code>CLIO_API_KEY           # API key for provider

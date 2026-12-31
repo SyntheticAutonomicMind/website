@@ -42,8 +42,22 @@ clio --resume
 # Switch to a specific session
 : /session switch sess_20260208_173000
 
-# Delete a session
-: /session delete sess_20260208_173000</code></pre>
+# Name the current session (resume by name later)
+: /session name my-refactor
+
+# View or replay recent history
+: /session view [N|all]
+
+# Export the session to HTML
+: /session export [file]
+
+# Trim old sessions (alias: prune)
+: /session trim [days]</code></pre>
+
+<p>Other subcommands: <code>show</code>, <code>new</code>, <code>clear</code>, and <code>scrub</code> (replace stored credentials in the current session). Resume a named session with <code>clio --resume "my-refactor"</code>.</p>
+
+<h3>Session Pruning</h3>
+<p>Auto-pruning is <strong>off by default</strong>. When enabled with <code>session_auto_prune</code>, CLIO sweeps sessions across every project at startup (at most once per <code>session_maintenance_hours</code>) and removes sessions older than <code>session_prune_days</code> (default 30). The current session and any session another process holds open are never removed. <code>/session trim</code> runs the same sweep on demand.</p>
 
 <h2>Session Storage</h2>
 <p>Sessions are stored in <code>~/.clio/sessions/</code> as JSON files. Each session contains:</p>
@@ -58,40 +72,25 @@ clio --resume
 <p>CLIO includes two types of memory for context persistence:</p>
 
 <h3>Session Memory (Key-Value Store)</h3>
-<pre><code># Store information
-: /memory store project_name my-cool-app
-
-# Retrieve information
-: /memory get project_name
-
-# List all stored keys
-: /memory list
-
-# Search memory
-: /memory search app
-
-# Delete memory
-: /memory delete project_name</code></pre>
+<p>Session memory is a key-value store scoped to the current session. CLIO uses it through the memory tools - <code>memory_store</code>, <code>memory_retrieve</code>, <code>memory_list</code>, <code>memory_search</code>, and <code>memory_delete</code> - to hold working state (current task, file lists, scratch facts) that lives only as long as the session.</p>
 
 <h3>Long-Term Memory (LTM)</h3>
-<p>LTM stores discoveries, solutions, and patterns across all sessions:</p>
-<pre><code># Search previous session history
-: /ltm recall "bug fix authentication"
+<p>LTM stores discoveries, solutions, and patterns across sessions. The <code>/memory</code> command (aliases <code>/mem</code>, <code>/ltm</code>) manages it:</p>
+<pre><code># List stored patterns (optionally filter by type)
+: /memory list [discovery|solution|pattern|workflow|failure]
 
-# Add a discovery
-: /ltm add-discovery "API endpoint changed to /v2/"
+# Store a pattern (classified by the AI)
+: /memory store <type> [data]
 
-# Add a solution
-: /ltm add-solution "TypeError: must use === not ==" "Change comparison operators"
+# Corroborate / promote / inspect trust tier of an entry
+: /memory corroborate <search_text>
+: /memory promote <search_text>
+: /memory tier <search_text>
 
-# Add a pattern
-: /ltm add-pattern "Always check null before accessing properties"
-
-# View LTM statistics
-: /ltm stats
-
-# Prune old entries
-: /ltm prune</code></pre>
+# Statistics and pruning
+: /memory stats
+: /memory prune [max_age_days]</code></pre>
+<p>CLIO writes to LTM through the memory tools (<code>add_discovery</code>, <code>add_solution</code>, <code>add_pattern</code>, <code>update_ltm</code>, <code>recall_sessions</code>). Entries carry a trust tier; corroborated and promoted entries carry more weight.</p>
 
 <h2>Best Practices</h2>
 <ul>

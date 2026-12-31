@@ -30,7 +30,7 @@
 <h2 id="table-of-contents">Table of Contents</h2>
 <ol>
 <li><a href="#getting-started-quickly">Getting Started Quickly</a></li>
-<li><a href="#understanding-sams-five-layers">Understanding SAM's Five Layers</a></li>
+<li><a href="#understanding-sams-layers">Understanding SAM's Layers</a></li>
 <li><a href="#document-analysis">Document Analysis</a></li>
 <li><a href="#medical-records">Medical Records</a></li>
 <li><a href="#legal-documents">Legal Documents</a></li>
@@ -89,7 +89,7 @@
 </tr>
 <tr>
 <td>Complete privacy</td>
-<td>Local MLX model</td>
+<td>Model on a local server</td>
 </tr>
 </tbody>
 </table>
@@ -98,8 +98,8 @@
 <p><strong>Local models</strong> process everything on your Mac. Use these for sensitive data like medical records, legal documents, or personal journals.</p>
 <p><strong>You can mix both:</strong> Start with a cloud model for general work, switch to local when handling private information.</p>
 <hr />
-<h2 id="understanding-sams-five-layers">Understanding SAM's Five Layers</h2>
-<p>Before diving into use cases, understand how SAM builds your AI experience. SAM uses five layers, each adding more customization.</p>
+<h2 id="understanding-sams-layers">Understanding SAM's Layers</h2>
+<p>Before diving into use cases, understand how SAM builds your AI experience. SAM stacks a few layers, each adding more customization.</p>
 <h3 id="layer-1-system-prompt">Layer 1: System Prompt</h3>
 <p>The system prompt defines SAM's core behavior. Think of it as SAM's job description.</p>
 <pre><code>graph LR
@@ -109,78 +109,10 @@
     style B fill:#141822,color:#fff
 </code></pre>
 
-<p><strong>Two built-in options:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Prompt</th>
-<th>Best For</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SAM Default</td>
-<td>General use, most users</td>
-</tr>
-<tr>
-<td>SAM Minimal</td>
-<td>Local models, speed</td>
-</tr>
-</tbody>
-</table>
+<p><strong>SAM Default</strong> is the built-in prompt - a minimal, token-lean prompt that works for general use and for local models. Build your own variations from it, or assemble one from the prompt component library (roles, tone presets, and habits).</p>
 <p><strong>How to change:</strong> Click the system prompt picker in the conversation toolbar.</p>
 <hr />
-<h3 id="layer-2-personality">Layer 2: Personality</h3>
-<p>Personality changes HOW SAM communicates. Same capabilities, different style.</p>
-<pre><code>graph LR
-    A[You pick a personality] --> B[SAM adjusts tone and style]
-    B --> C[Same power, different approach]
-
-    style A fill:#00d4ff,color:#000
-    style B fill:#141822,color:#fff
-    style C fill:#141822,color:#fff
-</code></pre>
-
-<p><strong>Example personalities:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Category</th>
-<th>Personality</th>
-<th>Style</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>General</td>
-<td>Assistant</td>
-<td>Balanced, helpful</td>
-</tr>
-<tr>
-<td>Tech</td>
-<td>Tinkerer</td>
-<td>Hands-on, practical</td>
-</tr>
-<tr>
-<td>Creative</td>
-<td>Wordsmith</td>
-<td>Encouraging writer</td>
-</tr>
-<tr>
-<td>Domain</td>
-<td>Doctor</td>
-<td>Clinical methodology</td>
-</tr>
-<tr>
-<td>Fun</td>
-<td>Pirate</td>
-<td>Arr, nautical flair!</td>
-</tr>
-</tbody>
-</table>
-<p><strong>How to change:</strong> Click the personality picker next to the model selector.</p>
-<hr />
-<h3 id="layer-3-mini-prompts">Layer 3: Mini-Prompts</h3>
+<h3 id="layer-2-mini-prompts">Layer 2: Mini-Prompts</h3>
 <p>Mini-prompts are reusable context snippets. Create once, enable when needed.</p>
 <pre><code>graph TD
     A[Create mini-prompts once] --> B[Enable per conversation]
@@ -198,9 +130,9 @@
 <li>"I'm planning a career change into UX design"</li>
 <li>"Writing tone: conversational, avoid jargon"</li>
 </ul>
-<p><strong>How to create:</strong> Go to <strong>Preferences → Mini-Prompts → Add New</strong></p>
+<p><strong>How to create:</strong> Open the <strong>Custom Instructions</strong> panel from the conversation toolbar and add a new prompt.</p>
 <hr />
-<h3 id="layer-4-tools">Layer 4: Tools</h3>
+<h3 id="layer-3-tools">Layer 3: Tools</h3>
 <p>Tools define what SAM can DO. Enable or disable per conversation.</p>
 <pre><code>graph LR
     A[Conversation Settings] --> B{Tools Enabled?}
@@ -223,7 +155,7 @@
 </ul>
 <p><strong>How to configure:</strong> Click the <strong>Tools toggle</strong> in the conversation toolbar.</p>
 <hr />
-<h3 id="layer-5-conversation-history">Layer 5: Conversation History</h3>
+<h3 id="layer-4-conversation-history">Layer 4: Conversation History</h3>
 <p>Everything discussed in the current conversation becomes context.</p>
 <pre><code>graph TD
     A[Your messages] --> D[Context Window]
@@ -260,7 +192,7 @@
 <td>Very Large</td>
 </tr>
 <tr>
-<td>Local MLX</td>
+<td>Local server</td>
 <td>Variable</td>
 </tr>
 </tbody>
@@ -269,11 +201,10 @@
 <h3 id="how-the-layers-work-together">How the Layers Work Together</h3>
 <p>Each layer builds on the previous one:</p>
 <pre><code>graph TD
-    A[1. System Prompt<br/>Core behavior] --> B[2. Personality<br/>Communication style]
-    B --> C[3. Mini-Prompts<br/>Your context]
-    C --> D[4. Tools<br/>Available actions]
-    D --> E[5. Conversation<br/>Current discussion]
-    E --> F[SAM's Response]
+    A[1. System Prompt<br/>Core behavior] --> B[2. Mini-Prompts<br/>Your context]
+    B --> C[3. Tools<br/>Available actions]
+    C --> D[4. Conversation<br/>Current discussion]
+    D --> F[SAM's Response]
 
     style A fill:#00d4ff,color:#000
     style B fill:#0099cc,color:#000
@@ -309,18 +240,18 @@
 <tbody>
 <tr>
 <td><strong>Quick start</strong></td>
-<td>Any cloud model + Doctor personality</td>
+<td>Any cloud model + Doctor system prompt</td>
 </tr>
 <tr>
 <td><strong>Privacy-first</strong></td>
-<td>Local MLX model + Doctor personality</td>
+<td>Local server + Doctor system prompt</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Step 1: Configure</strong></p>
 <ol>
 <li>Select your model (cloud or local)</li>
-<li>Select <strong>Doctor</strong> personality</li>
+<li>Create or select a <strong>Doctor</strong> system prompt</li>
 <li>Enable <strong>Tools</strong> toggle</li>
 </ol>
 <p><strong>Step 2: Import your documents</strong></p>
@@ -373,18 +304,18 @@ Always discuss with your doctor.
 <tbody>
 <tr>
 <td><strong>Quick start</strong></td>
-<td>Any cloud model + Counsel personality</td>
+<td>Any cloud model + Counsel system prompt</td>
 </tr>
 <tr>
 <td><strong>Privacy-first</strong></td>
-<td>Local MLX model + Counsel personality</td>
+<td>Local server + Counsel system prompt</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Step 1: Configure</strong></p>
 <ol>
 <li>Select your model</li>
-<li>Select <strong>Counsel</strong> personality</li>
+<li>Create or select a <strong>Counsel</strong> system prompt</li>
 <li>Enable <strong>Tools</strong> toggle</li>
 </ol>
 <p><strong>Step 2: Import the contract</strong></p>
@@ -438,18 +369,18 @@ DISCLAIMER: This is educational analysis, not legal advice.
 <tbody>
 <tr>
 <td><strong>Quick start</strong></td>
-<td>Any cloud model + Finance Coach personality</td>
+<td>Any cloud model + Finance Coach system prompt</td>
 </tr>
 <tr>
 <td><strong>Privacy-first</strong></td>
-<td>Local MLX model + Finance Coach personality</td>
+<td>Local server + Finance Coach system prompt</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Step 1: Configure</strong></p>
 <ol>
 <li>Select your model</li>
-<li>Select <strong>Finance Coach</strong> personality</li>
+<li>Create or select a <strong>Finance Coach</strong> system prompt</li>
 <li>Enable <strong>Tools</strong> toggle</li>
 </ol>
 <p><strong>Step 2: Import your statements</strong></p>
@@ -549,7 +480,7 @@ SAM: [Creates a detailed itinerary document in your working directory]
 
 <ol>
 <li>Use <strong>Claude</strong> (excellent for long documents)</li>
-<li>Select <strong>Scientist</strong> personality</li>
+<li>Create or select a <strong>Scientist</strong> system prompt</li>
 <li>Create mini-prompts for your research topic and citation style</li>
 </ol>
 <p><strong>Step 2: Import and analyze</strong></p>
@@ -596,7 +527,7 @@ RESEARCH GAPS (Potential thesis directions):
 <p><strong>Step 1: Configure for content</strong></p>
 <ol>
 <li>Use any cloud model (GPT-4, Claude)</li>
-<li>Select <strong>Wordsmith</strong> personality</li>
+<li>Create or select a <strong>Wordsmith</strong> system prompt</li>
 <li>Enable <strong>Tools</strong> toggle</li>
 </ol>
 <p><strong>Step 2: Research and write</strong></p>
@@ -744,7 +675,7 @@ flowchart TD
 **Setup:**
 
 1. **Prerequisites**:
-   - Local MLX model installed (e.g., Qwen 2.5 7B)
+   - a local model server running (e.g., Qwen 2.5 7B in llama.cpp)
    - Product documentation or FAQ documents
    - macOS with Apple Silicon
 
@@ -1002,18 +933,18 @@ flowchart LR
 <tbody>
 <tr>
 <td><strong>Quick start</strong></td>
-<td>Any cloud model + Professional personality</td>
+<td>Any cloud model + Professional system prompt</td>
 </tr>
 <tr>
 <td><strong>Privacy-first</strong></td>
-<td>Local MLX model + Professional personality</td>
+<td>Local server + Professional system prompt</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Step 1: Configure</strong></p>
 <ol>
 <li>Select your model</li>
-<li>Select <strong>Professional</strong> personality</li>
+<li>Create or select a <strong>Professional</strong> system prompt</li>
 <li>Enable <strong>Tools</strong> toggle</li>
 </ol>
 <p><strong>Step 2: Analyze your data</strong></p>
@@ -1055,7 +986,7 @@ Would you like me to draft outreach emails?
 <p><strong>Step 1: Configure</strong></p>
 <ol>
 <li>Use any cloud model (best results with web access)</li>
-<li>Select <strong>Professional</strong> personality</li>
+<li>Create or select a <strong>Professional</strong> system prompt</li>
 <li>Enable <strong>Tools</strong> toggle</li>
 </ol>
 <p><strong>Step 2: Research and organize</strong></p>
@@ -1091,7 +1022,7 @@ STRATEGIC IMPLICATIONS:
 <h3 id="quick-reference">Quick Reference</h3>
 <pre><code>graph TD
     A[What's your priority?] --> B{Privacy?}
-    B -->|Yes| C[Local MLX or GGUF]
+    B -->|Yes| C[Model on a local server]
     B -->|No| D{Task type?}
     D -->|Long documents| E[Claude 3.5]
     D -->|General chat| F[GPT-4]
@@ -1142,7 +1073,7 @@ STRATEGIC IMPLICATIONS:
 <td>$$</td>
 </tr>
 <tr>
-<td>Local MLX</td>
+<td>Local server</td>
 <td>Varies</td>
 <td>Variable</td>
 <td>100% Local</td>

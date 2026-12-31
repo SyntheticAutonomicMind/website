@@ -86,8 +86,8 @@ brew install ccache
 git clone https://github.com/SyntheticAutonomicMind/SAM.git
 cd SAM
 
-# Initialize submodules (llama.cpp, etc.)
-git submodule update --init --recursive
+# Fetch Swift packages
+swift package resolve
 </code></pre>
 
 <h3 id="configure-xcode">Configure Xcode</h3>
@@ -152,18 +152,12 @@ open .build/Build/Products/Debug/SAM.app
 
 <h3 id="full-build-process">Full Build Process</h3>
 <p>SAM uses a custom Makefile that handles:
-1. Building llama.cpp framework (local GGUF models)
-2. Compiling Metal shaders (MLX support)
-3. Building Swift code
-4. Creating app bundle with frameworks</p>
+1. Checking the build tree and the Metal toolchain mount
+2. Setting the build version from git
+3. Building Swift code via xcodebuild (SPM dependencies resolve automatically)
+4. Creating the app bundle with Info.plist, resources, and the Sparkle framework</p>
 <pre><code># Clean previous builds
 make clean
-
-# Build llama.cpp framework
-make llamacpp
-
-# Build Metal library
-make metallib
 
 # Build full debug version
 make build-debug
@@ -208,14 +202,6 @@ make build-release
 <td>Remove build artifacts</td>
 </tr>
 <tr>
-<td><code>make llamacpp</code></td>
-<td>Build llama.cpp only</td>
-</tr>
-<tr>
-<td><code>make metallib</code></td>
-<td>Build Metal shaders only</td>
-</tr>
-<tr>
 <td><code>make test</code></td>
 <td>Run unit tests</td>
 </tr>
@@ -245,8 +231,9 @@ make build-release
 │   │   ├── AIProvider.swift          # Provider protocol
 │   │   ├── OpenAIProvider.swift      # OpenAI implementation
 │   │   ├── GitHubCopilotProvider.swift
-│   │   ├── MLXProvider.swift         # Local MLX models
-│   │   ├── LlamaProvider.swift       # Local GGUF models
+│   │   ├── RemoteLlamaProvider.swift # llama.cpp servers (HTTP)
+│   │   ├── ExtendedProviders.swift   # DeepSeek, Gemini, MiniMax,
+│   │   │                             #   Ollama Cloud, Custom, ...
 │   │   ├── AgentOrchestrator.swift   # LLM coordination
 │   │   ├── EndpointManager.swift     # Provider management
 │   │   ├── UniversalToolRegistry.swift # Tool registration
@@ -275,15 +262,9 @@ make build-release
 │   │
 │   ├── ConfigurationSystem/          # Settings & Configuration
 │   │   ├── SystemPromptConfiguration.swift
-│   │   ├── PersonalityManager.swift  # Personality system
-│   │   ├── PersonalityTrait.swift    # Built-in personalities
+│   │   ├── PromptComponentLibrary.swift # Reusable prompt components
 │   │   ├── EndpointConfigurationModels.swift # ProviderType enum
 │   │   └── ...
-│   │
-│   ├── MLXIntegration/               # MLX Support
-│   │   ├── AppleMLXAdapter.swift
-│   │   ├── MLXModelCache.swift
-│   │   └── HuggingFaceAPIClient.swift
 │   │
 │   ├── SharedData/                   # Shared Topics
 │   │   └── SharedStorage.swift
@@ -293,9 +274,6 @@ make build-release
 │   │
 │   └── VoiceFramework/               # Voice Features
 │       └── SpeechRecognitionService.swift
-│
-├── external/
-│   └── llama.cpp/                    # Submodule for GGUF support
 │
 ├── Info.plist                        # App metadata
 ├── Package.swift                     # SPM dependencies
@@ -327,7 +305,7 @@ make build-release
                  │
 ┌────────────────▼────────────────────┐
 │       Provider Layer                │
-│  (OpenAI, MLX, Copilot)             │
+│  (OpenAI, Copilot, Remote llama.cpp)│
 └────────────────┬────────────────────┘
                  │
 ┌────────────────▼────────────────────┐
@@ -803,11 +781,11 @@ git push origin main
 
 <hr />
 <h2 id="advanced-topics">Advanced Topics</h2>
-<h3 id="metal-shaders">Metal Shaders</h3>
-<p>SAM uses Metal for GPU acceleration (MLX):</p>
-<pre><code># Compile Metal shaders
-xcrun metal -c shader.metal -o shader.air
-xcrun metallib shader.air -o default.metallib
+<h3 id="metal-shaders">Metal Toolchain</h3>
+<p>SAM's build checks the Metal compiler cryptex mount before compiling (macOS mounts it lazily after a reboot, and the first build fails with "unable to spawn process .../metal" until it is present):</p>
+<pre><code># Verify the toolchain manually
+xcrun -f metal
+xcrun metal --version
 </code></pre>
 
 <h3 id="code-signing">Code Signing</h3>

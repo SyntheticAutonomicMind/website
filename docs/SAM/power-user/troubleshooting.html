@@ -69,33 +69,24 @@ xattr -d com.apple.quarantine /Applications/SAM.app
 - Use local models instead (no rate limits)</p>
 <hr />
 <h2 id="model-issues">Model Issues</h2>
-<h3 id="local-model-wont-load">Local model won't load</h3>
-<p><strong>Symptoms</strong>: "Failed to load model" error</p>
-<p><strong>Solutions</strong>:</p>
-<p><strong>For MLX models</strong>:
-1. Verify you have Apple Silicon (M1/M2/M3/M4)
-2. Check model is in <code>~/Library/Caches/sam/models/</code>
-3. Ensure model is compatible MLX format
-4. Close other memory-intensive apps
-5. Try smaller model if out of memory</p>
-<p><strong>For GGUF models</strong>:
-1. Check model is in <code>~/Library/Caches/sam/models/</code>
-2. Verify file is valid <code>.gguf</code> format
-3. Try smaller quantization (Q4 instead of Q8)
-4. Reduce context size in Advanced Parameters if out of memory</p>
+<h3 id="server-unreachable">Model server not responding</h3>
+<p><strong>Symptoms</strong>: connection errors, or a Remote llama.cpp / Custom provider shows no models</p>
+<p><strong>Solutions</strong>:
+1. Confirm the server is running and listening on the address you gave SAM
+2. Check the URL from a terminal: <code>curl http://localhost:8080/v1/models</code>
+3. Verify the port in the provider URL matches the server's port
+4. If the server binds to localhost only, SAM on another machine needs it bound to a reachable interface</p>
 <h3 id="model-is-very-slow">Model is very slow</h3>
 <p><strong>Solutions</strong>:
-- Close other apps to free up RAM
-- Use a smaller quantized model (Q4 instead of Q8)
-- For MLX: Verify Metal acceleration is enabled
-- For GGUF: Reduce the context size in Advanced Parameters
-- Check Activity Monitor for high CPU or memory usage</p>
+- Use a smaller quantized model on the server (Q4 instead of Q8)
+- Reduce the context window in Advanced Parameters - a smaller window means less work per token
+- Check the server's own resource usage; the model runs there, not inside SAM</p>
 <h3 id="model-not-found">"Model not found"</h3>
 <p><strong>Solution</strong>:
-1. Refresh model list (reload button in dropdown)
-2. Check model directory permissions
-3. Restart SAM
-4. Re-download model if corrupted</p>
+1. Confirm the model is loaded or listed by the server
+2. Refresh the model list in SAM
+3. Check the provider's base URL - SAM reads the model list from <code>/v1/models</code>
+4. Restart SAM</p>
 <hr />
 <h2 id="tool-issues">Tool Issues</h2>
 <h3 id="tools-not-working">Tools not working</h3>
@@ -105,7 +96,7 @@ xattr -d com.apple.quarantine /Applications/SAM.app
 2. Click the <strong>Parameters</strong> button to expand Advanced Parameters and check specific tool settings
 3. Verify you've granted required system permissions
 4. Note: Some models don't support tools (check model capabilities)
-5. For local models: Tools are disabled by default (enable manually)</p>
+5. Small local models often skip tool calls - check the model's capabilities</p>
 <h3 id="terminal-tool-permission-denied">Terminal tool permission denied</h3>
 <p><strong>Solution</strong>:
 - Grant Full Disk Access: System Settings → Privacy &amp; Security → Full Disk Access → Add SAM

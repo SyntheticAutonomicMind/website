@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Supported Models | ALICE</title>
-    <meta name="description" content="Models ALICE runs: Stable Diffusion checkpoints and safetensors, Turbo variants, FLUX, and LoRA adapters.">
+    <meta name="description" content="Models ALICE runs: Stable Diffusion checkpoints, SDXL, FLUX, Qwen Image, GGUF quantizations, audio models, and LoRA adapters.">
     <link rel="canonical" href="https://www.syntheticautonomicmind.org/docs/ALICE/supported-models.html">
     <meta property="og:title" content="Supported Models | ALICE">
-    <meta property="og:description" content="Models ALICE runs: Stable Diffusion checkpoints and safetensors, Turbo variants, FLUX, and LoRA adapters.">
+    <meta property="og:description" content="Models ALICE runs: Stable Diffusion checkpoints, SDXL, FLUX, Qwen Image, GGUF quantizations, audio models, and LoRA adapters.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.syntheticautonomicmind.org/docs/ALICE/supported-models.html">
     <meta property="og:image" content="https://www.syntheticautonomicmind.org/images/alice.png">
@@ -24,7 +24,7 @@
         
         <div class="doc-content">
 <h1>Supported Models</h1>
-<p class="lead">Compatible Stable Diffusion model types</p>
+<p class="lead">Compatible image and audio model types</p>
 
 <h2>Model Types</h2>
 
@@ -37,6 +37,10 @@
     <li>Specialized models (anime, photorealistic, etc.)</li>
 </ul>
 
+<h3>SD 2.1 Models</h3>
+<p><strong>Native Resolution:</strong> 768x768</p>
+<p>The Stable Diffusion 2.x generation.</p>
+
 <h3>SDXL Models</h3>
 <p><strong>Native Resolution:</strong> 1024x1024</p>
 <p>Higher quality, better detail, more VRAM required.</p>
@@ -48,7 +52,14 @@
 
 <h3>FLUX Models</h3>
 <p><strong>Resolution:</strong> Flexible</p>
-<p>Latest generation, excellent quality, experimental support.</p>
+<p>State-of-the-art diffusion with excellent prompt adherence. FLUX.1-dev and FLUX.1-schnell are recognized automatically.</p>
+
+<h3>Qwen Image Models</h3>
+<p><strong>Resolution:</strong> Flexible</p>
+<p>Alibaba's Qwen-Image family for image generation and editing. ALICE detects Qwen Image 1.0, Qwen Image 2.1, and Qwen Image Edit from the filename, including GGUF quantizations.</p>
+
+<h3>Stable Diffusion 3</h3>
+<p>The MMDiT-based SD3 architecture is detected automatically.</p>
 
 <h2>Model Formats</h2>
 <table>
@@ -72,7 +83,15 @@
         <td>(directory)</td>
         <td>Yes</td>
     </tr>
+    <tr>
+        <td>GGUF</td>
+        <td>.gguf</td>
+        <td>Yes (quantized)</td>
+    </tr>
 </table>
+
+<h2>GGUF Routing</h2>
+<p>GGUF files contain only the diffusion transformer. ALICE routes them automatically: Qwen Image and FLUX GGUFs run on the PyTorch/diffusers backend (with the text encoder and VAE loaded from the Hugging Face base repo or local sidecar files), and everything else runs on stable-diffusion.cpp with Vulkan. The <code>generation.gguf_backend</code> setting (<code>auto</code>, <code>pytorch</code>, or <code>sdcpp</code>) controls this.</p>
 
 <h2>LoRA Support</h2>
 <p>ALICE supports LoRA (Low-Rank Adaptation) models:</p>
@@ -88,6 +107,13 @@
     <li>SD Turbo</li>
     <li>SDXL Turbo</li>
     <li>Use <code>guidance_scale: 0.0</code></li>
+</ul>
+
+<h2>Audio Models</h2>
+<p>ALICE generates audio with two model families:</p>
+<ul>
+    <li><strong>Stable Audio Open 1.0</strong> - text-to-audio up to 47 seconds, stereo at 44.1 kHz</li>
+    <li><strong>MiniMax Music 3</strong> - full songs up to 6 minutes with lyrics support</li>
 </ul>
 
 <h2>Next Steps</h2>

@@ -59,7 +59,7 @@
 - <strong>Modularity</strong>: Clear separation of concerns between components
 - <strong>Extensibility</strong>: Easy to add new providers, tools, and features
 - <strong>Privacy</strong>: Local-first design with optional cloud integration
-- <strong>Performance</strong>: Native Swift with Metal acceleration for local models</p>
+- <strong>Performance</strong>: Native Swift; model inference runs on external servers</p>
 <p><strong>High-Level Architecture</strong>:</p>
 <pre><code>graph TB
     subgraph "User Interface Layer"
@@ -85,7 +85,7 @@
         OpenAI[OpenAI Provider<br/>GPT-4, GPT-3.5]
         Copilot[GitHub Copilot<br/>GPT-4, Claude, o1]
         Gemini[Google Gemini<br/>Gemini 2.5 Pro, Flash]
-        Local[Local Models<br/>MLX, GGUF]
+        Remote[Remote llama.cpp<br/>OpenAI-compatible servers]
         ALICE[ALICE Provider<br/>Remote Stable Diffusion]
     end
 
@@ -102,7 +102,7 @@
 
     subgraph "Memory & Intelligence"
         VectorRAG[Vector RAG<br/>Semantic Search]
-        YaRN[YaRN Context Processor<br/>Dynamic Scaling]
+        CTX[Context Budget<br/>Projection + Compaction]
         MemDB[(SQLite Memory<br/>Conversation/Topic Scoped)]
     end
 
@@ -116,7 +116,7 @@
     AO -->|Select Provider| OpenAI
     AO -->|Select Provider| Copilot
     AO -->|Select Provider| Gemini
-    AO -->|Select Provider| Local
+    AO -->|Select Provider| Remote
     OpenAI -->|Request Tools| FileOps
     OpenAI -->|Request Tools| Docs
     OpenAI -->|Request Tools| Memory
@@ -124,8 +124,8 @@
     OpenAI -->|Request Tools| Media
     Memory -->|Store/Retrieve| VectorRAG
     VectorRAG -->|Persist| MemDB
-    AO -->|Context Processing| YaRN
-    YaRN -->|Enhanced Context| VectorRAG
+    AO -->|Context Budget| CTX
+    CTX -->|Trim/Compact| VectorRAG
     Topics -->|Shared Memory| MemDB
     AO -->|Stream Response| CM
     CM -->|Display| UI
@@ -214,7 +214,7 @@ public let yarnContextProcessor: YaRNContextProcessor
 - Executes autonomous workflows
 - Implements tool calling loop (VS Code Copilot pattern)
 - Manages iteration budget and limits
-- Handles context pruning with YaRN integration</p>
+- Handles context pruning with the ContextBudget / ProjectionBuilder pipeline</p>
 <p><strong>Key Features</strong>:
 - Sequential thinking architecture
 - Loop detection and prevention
@@ -274,43 +274,23 @@ func generateEmbedding(for text: String) -> [Double]
 func semanticSearch(query: String, threshold: Double) -> [Result]
 </code></pre>
 
-<h3 id="yarn-context-processor">YaRN Context Processor</h3>
-<p><strong>Location</strong>: Sources/ConversationEngine/YaRNContextProcessor.swift</p>
-<p><strong>Purpose</strong>: Dynamic context window management with intelligent compression</p>
-<p><strong>Profiles</strong>:</p>
-<pre><code>public static let `default` = YaRNConfig(
-    baseContextLength: 8192,
-    extendedContextLength: 32768,
-    scalingFactor: 4.0,
-    attentionFactor: 0.1,
-    compressionThreshold: 0.8
-)
-
-public static let mega = YaRNConfig(
-    baseContextLength: 65536,
-    extendedContextLength: 134217728, // 128M
-    scalingFactor: 2048.0,
-    attentionFactor: 0.001,
-    compressionThreshold: 0.95
-)
-</code></pre>
-
-<p><strong>Processing Pipeline</strong>:</p>
-<pre><code>1. Analyze message importance
-2. Identify preservation candidates
-3. Apply semantic clustering
-4. Calculate compression targets
-5. Generate compressed context
-6. Archive rolled-off messages to ContextArchiveManager
-7. Cache result
-</code></pre>
+<h3 id="context-management">Context Management</h3>
+<p><strong>Location</strong>: <code>Sources/APIFramework/ContextBudget.swift</code>, <code>ProjectionBuilder.swift</code>, <code>MessageValidator.swift</code></p>
+<p><strong>Purpose</strong>: Keep the request inside the model's window while preserving a cacheable prefix.</p>
+<p><strong>How it works</strong>:</p>
+<ul>
+<li><strong>ContextBudget</strong> decides when to act. Auto-compaction triggers at 75% of the model's window, tightened by a drift factor so real usage tracks ~75% even when the token estimate is off.</li>
+<li><strong>ProjectionBuilder</strong> rewrites the message array only when the conversation actually pressures the budget. With headroom, the array is sent unchanged so the server's cached prefix stays warm. The recent-window start is sticky (hysteresis watermarks 0.70 / 0.55, minimum recent turns) so it does not slip one turn per request and re-prefill the whole conversation.</li>
+<li><strong>MessageValidator</strong> is the sole context manager on the request path. It groups messages into logical units (an assistant message with <code>tool_calls</code> plus its tool results stay together), drops orphan tool results, and enforces the budget.</li>
+</ul>
+<p><strong>Note on YaRN</strong>: <code>YaRNContextProcessor.swift</code> still exists but is telemetry-only. Its compression/scaling/attention logic was removed when MessageValidator became the sole context manager; it now just reports the configured context-window size for the UI.</p>
 
 <h3 id="context-archive-system">Context Archive System</h3>
 <p><strong>Location</strong>: Sources/ConversationEngine/ContextArchiveManager.swift</p>
-<p>When YaRN compresses conversations, older messages are archived rather than discarded.</p>
+<p>When the context budget trims a conversation, older messages are archived rather than discarded.</p>
 <p><strong>Architecture</strong>:</p>
 <pre><code>Active Context (Fits model window)
-    ↓ YaRN Compression
+    ↓ Context trimming
 Rolled-Off Messages
     ↓
 ContextArchiveManager (SQLite)
@@ -511,10 +491,8 @@ Indexed and searchable
 </ul>
 <h3 id="ai-integration">AI Integration</h3>
 <ul>
-<li><strong>OpenAI SDK</strong>: GPT-4 and compatible models</li>
+<li><strong>OpenAI-compatible HTTP</strong>: OpenAI, Remote llama.cpp, Custom, and most providers (no SDK dependency)</li>
 <li><strong>GitHub Copilot</strong>: OAuth + API integration</li>
-<li><strong>MLX</strong>: Apple Silicon local inference</li>
-<li><strong>llama.cpp</strong>: Cross-platform GGUF models</li>
 <li><strong>NaturalLanguage</strong>: Vector embeddings</li>
 </ul>
 <h3 id="voice-sound">Voice &amp; Sound</h3>
@@ -584,7 +562,7 @@ public class ConversationManager: ObservableObject {
 - Vector embeddings generated as needed
 - Conversation history paginated</p>
 <p><strong>Context Caching</strong>:
-- YaRN caches processed context per conversation
+- Prompt prefix kept cacheable across turns (sticky recent-window start)
 - Token counting cached
 - Embedding vectors cached</p>
 <p><strong>Debounced Persistence</strong>:

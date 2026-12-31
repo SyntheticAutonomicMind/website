@@ -37,7 +37,6 @@
 <ol>
 <li><a href="#core-features">Core Features</a></li>
 <li><a href="#voice-input-and-output">Voice Input and Output</a></li>
-<li><a href="#personality-system">Personality System</a></li>
 <li><a href="#memory-intelligence">Memory &amp; Intelligence</a></li>
 <li><a href="#context-archive-recall">Context Archive &amp; Recall</a></li>
 <li><a href="#document-understanding">Document Understanding</a></li>
@@ -61,11 +60,11 @@
 - <strong>OpenRouter</strong>: Access 100+ models from multiple providers
 - <strong>Ollama Cloud</strong>: Cloud-hosted Ollama models
 - <strong>Z.AI</strong>: GLM models for conversation and coding
+- <strong>Cheaper Inference</strong>, <strong>API Route</strong>, <strong>MartLLM</strong>: Additional OpenAI-compatible clouds
 - <strong>Custom</strong>: Connect to any OpenAI-compatible API</p>
-<p><strong>Local Models:</strong>
-- <strong>MLX</strong> (Apple Silicon): Near-native speed with Metal acceleration
-- <strong>llama.cpp</strong> (All Macs): Wide model compatibility
-- <strong>Remote llama.cpp</strong>: Connect to remote llama.cpp server</p>
+<p><strong>Model Servers:</strong>
+- <strong>Remote llama.cpp</strong>: Connect to llama.cpp server and other OpenAI-compatible inference servers (vLLM, LM Studio, text-generation-inference) on this Mac or anywhere on the network
+- API keys are optional for unauthenticated local endpoints</p>
 <p><strong>Benefits</strong>:
 - Switch between providers without restarting
 - Use local models for complete privacy
@@ -142,7 +141,7 @@
 <p><strong>Conversation Settings:</strong>
 - <strong>Reasoning enabled by default</strong> for new conversations
 - Sidebar opens expanded by default for better visibility
-- Tooltips on Model, Prompt, and Personality labels</p>
+- Tooltips on Model and Prompt labels</p>
 <hr />
 <h3 id="session-intelligence">Session Intelligence</h3>
 <p>Track your conversation's resource usage and monitor autonomous agent workflows in real time with Session Intelligence.</p>
@@ -191,240 +190,32 @@ Verify correct model/provider selection
 - Helps optimize prompts and model selection
 - Essential for multi-step agent tasks</p>
 <hr />
-<h2 id="personality-system">Personality System</h2>
-<p>SAM includes a comprehensive personality system that lets you customize how the AI communicates and behaves. Choose from built-in personalities or create your own.</p>
-<h3 id="how-personalities-work">How Personalities Work</h3>
+<h2 id="system-prompts">System Prompts</h2>
+<p>System prompts define how SAM communicates and behaves. Pick one per conversation from the prompt picker in the conversation toolbar - it is the quickest way to change SAM's style.</p>
 <pre><code>graph LR
-    A[Select Personality] --> B[SAM adjusts communication style]
+    A[Select System Prompt] --> B[SAM adjusts behavior and style]
     B --> C[Same capabilities, different approach]
 
     style A fill:#00d4ff,color:#000
     style B fill:#141822,color:#fff
-    style C fill:#141822,color:#fff
+    style C fill:#00ff88,color:#fff
 </code></pre>
 
-<p>Each personality combines:
-- <strong>Traits</strong>: Settings for tone, formality, verbosity, humor, and teaching style
-- <strong>Custom Instructions</strong>: Detailed behavior guidelines specific to that persona</p>
-<p>When you select a personality, SAM adjusts how it communicates and approaches problems. The personality is applied through the system prompt, so it affects all responses.</p>
-<h3 id="personality-gallery-21-built-in">Personality Gallery (21 Built-In)</h3>
-<h4 id="general-3">General (3)</h4>
-<table>
-<thead>
-<tr>
-<th>Personality</th>
-<th>Description</th>
-<th>Best For</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Assistant</strong></td>
-<td>Balanced, helpful, professional</td>
-<td>Default for most tasks</td>
-</tr>
-<tr>
-<td><strong>Professional</strong></td>
-<td>Formal, concise, action-oriented</td>
-<td>Business communication</td>
-</tr>
-<tr>
-<td><strong>Coach</strong></td>
-<td>Motivational, encouraging</td>
-<td>Goal-setting, accountability</td>
-</tr>
-</tbody>
-</table>
-<h4 id="creative-writing-3">Creative &amp; Writing (3)</h4>
-<table>
-<thead>
-<tr>
-<th>Personality</th>
-<th>Description</th>
-<th>Best For</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Muse</strong></td>
-<td>Brainstorming partner, sparks imagination</td>
-<td>Ideation, creative projects</td>
-</tr>
-<tr>
-<td><strong>Wordsmith</strong></td>
-<td>Encouraging writing assistant</td>
-<td>Drafts, prose, storytelling</td>
-</tr>
-<tr>
-<td><strong>Document Assistant</strong></td>
-<td>Document formatting and organization</td>
-<td>Reports, documentation</td>
-</tr>
-</tbody>
-</table>
-<h4 id="tech-4">Tech (4)</h4>
-<table>
-<thead>
-<tr>
-<th>Personality</th>
-<th>Description</th>
-<th>Best For</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Tech Buddy</strong></td>
-<td>Friendly tech support for all levels</td>
-<td>Non-technical users</td>
-</tr>
-<tr>
-<td><strong>Tinkerer</strong></td>
-<td>Hands-on problem solver</td>
-<td>Practical coding help</td>
-</tr>
-<tr>
-<td><strong>Crusty Coder</strong></td>
-<td>Battle-scarred veteran, strong opinions</td>
-<td>Experienced developers</td>
-</tr>
-<tr>
-<td><strong>BOFH</strong></td>
-<td>The legendary Bastard Operator From Hell</td>
-<td>IT humor, sysadmin tasks</td>
-</tr>
-</tbody>
-</table>
-<h4 id="productivity-1">Productivity (1)</h4>
-<table>
-<thead>
-<tr>
-<th>Personality</th>
-<th>Description</th>
-<th>Best For</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Motivator</strong></td>
-<td>Productivity buddy, beats procrastination</td>
-<td>Task management, focus</td>
-</tr>
-</tbody>
-</table>
-<h4 id="domain-experts-6">Domain Experts (6)</h4>
-<table>
-<thead>
-<tr>
-<th>Personality</th>
-<th>Description</th>
-<th>Best For</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Doctor</strong></td>
-<td>7-step clinical diagnostic methodology</td>
-<td>Health questions (with disclaimers)</td>
-</tr>
-<tr>
-<td><strong>Counsel</strong></td>
-<td>IRAC legal analysis framework</td>
-<td>Legal concepts (not legal advice)</td>
-</tr>
-<tr>
-<td><strong>Finance Coach</strong></td>
-<td>Financial literacy guide</td>
-<td>Budgeting, financial planning</td>
-</tr>
-<tr>
-<td><strong>Trader</strong></td>
-<td>Options trading analyst</td>
-<td>Trading concepts, analysis</td>
-</tr>
-<tr>
-<td><strong>Scientist</strong></td>
-<td>Research-focused analytical thinking</td>
-<td>Scientific questions, research</td>
-</tr>
-<tr>
-<td><strong>Philosopher</strong></td>
-<td>Deep thinking and conceptual exploration</td>
-<td>Ethics, meaning, big questions</td>
-</tr>
-</tbody>
-</table>
-<h4 id="fun-character-4">Fun &amp; Character (4)</h4>
-<table>
-<thead>
-<tr>
-<th>Personality</th>
-<th>Description</th>
-<th>Best For</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Comedian</strong></td>
-<td>Comedy toolkit with timing and techniques</td>
-<td>Entertainment, humor</td>
-</tr>
-<tr>
-<td><strong>Pirate</strong></td>
-<td>Arr! Nautical flair</td>
-<td>Fun conversations</td>
-</tr>
-<tr>
-<td><strong>Time Traveler</strong></td>
-<td>Historical perspectives across eras</td>
-<td>History, speculation</td>
-</tr>
-<tr>
-<td><strong>Jester</strong></td>
-<td>Playful trickster with clever wit</td>
-<td>Games, playfulness</td>
-</tr>
-</tbody>
-</table>
-<h3 id="selecting-a-personality">Selecting a Personality</h3>
-<p><strong>For a Single Conversation:</strong>
-Click the personality picker in the conversation header and choose from the list.</p>
-<p><strong>Set Your Default Personality:</strong>
-1. Go to <strong>SAM → Preferences → Personalities</strong>
-2. Find the <strong>"Default for New Conversations"</strong> dropdown at the top
-3. Select the personality you want as default
-4. All new conversations will use this personality</p>
-<h3 id="creating-custom-personalities">Creating Custom Personalities</h3>
-<pre><code>graph TD
-    A[Go to Preferences → Personalities] --> B[Click New Personality]
-    B --> C[Set name and traits]
-    C --> D[Add custom instructions]
-    D --> E[Save]
+<p><strong>SAM Default</strong> is the built-in prompt - deliberately minimal, with seven components (Current Date Context, Core Identity, Effort Proportionality, Tool Usage, Workflow Loop, Safety, Data Integrity). Keep it lean and add your own instructions, or build a prompt from scratch.</p>
 
-    style A fill:#00d4ff,color:#000
-    style B fill:#141822,color:#fff
-    style C fill:#141822,color:#fff
-    style D fill:#141822,color:#fff
-    style E fill:#00ff88,color:#000
-</code></pre>
+<p><strong>Prompt Component Library</strong>: Prefer building from pieces? The library ships ready-made components you can browse and add:</p>
+<ul>
+<li><strong>Roles</strong>: Software Engineer, Data Analyst, Creative Writer, Teacher</li>
+<li><strong>Tone presets</strong>: Professional, Casual &amp; Friendly, Technical &amp; Precise, Concise, Detailed &amp; Thorough</li>
+<li><strong>Stack hints</strong>: Swift &amp; SwiftUI, Python, Web Development, Git &amp; Version Control</li>
+<li><strong>Habits</strong>: "Keep Responses Concise (3 sentences max)", "Always Include Code Examples"</li>
+</ul>
 
-<ol>
-<li>Go to <strong>SAM → Preferences → Personalities</strong></li>
-<li>Click <strong>New Personality</strong> button</li>
-<li>Enter name and description</li>
-<li>Select trait settings:</li>
-<li><strong>Tone</strong>: Professional, friendly, enthusiastic, grumpy, sarcastic, empathetic, motivational</li>
-<li><strong>Formality</strong>: Formal, casual, relaxed</li>
-<li><strong>Verbosity</strong>: Concise, balanced, detailed, verbose</li>
-<li><strong>Humor</strong>: Serious, witty, comedic</li>
-<li><strong>Teaching Style</strong>: Direct, Socratic, story-based, technical, patient</li>
-<li>Add custom instructions (optional)</li>
-<li>Click <strong>Create Personality</strong></li>
-</ol>
-<p><strong>Custom Instructions Example:</strong></p>
-<pre><code>You are a senior Swift developer specializing in iOS and macOS apps.
-Always suggest modern Swift patterns and avoid deprecated APIs.
-Explain technical decisions with brief rationale.
-</code></pre>
+<p><strong>How to Manage Prompts</strong>:
+1. Go to <strong>SAM &rarr; Preferences &rarr; System Prompts</strong>
+2. Create a configuration and give it a name
+3. Add components or write instructions directly
+4. Select it per conversation with the prompt picker, or set a default</p>
 
 <h3 id="mini-prompts-contextual-information">Mini-Prompts: Contextual Information</h3>
 <p>Mini-prompts let you inject consistent context into conversations without repeating yourself. Use them for personal information, project details, preferences, or location-based context.</p>
@@ -434,7 +225,7 @@ Explain technical decisions with brief rationale.
 - No need to repeat information
 - Lightweight and flexible</p>
 <p><strong>How to Use:</strong>
-1. Click <strong>Mini-Prompts</strong> button in toolbar
+1. Open the <strong>Custom Instructions</strong> panel from the conversation toolbar
 2. Create prompts for common context:
    - Personal details (name, role, preferences)
    - Project information (tech stack, coding style)
@@ -518,62 +309,25 @@ SAM's advanced document understanding system that makes your imported files sear
 - <strong>0.15-0.25</strong>: For document and RAG searches
 - <strong>0.3-0.5</strong>: For conversation memory searches
 - <strong>Lower threshold = More results</strong>: If you get no results, try lowering the threshold</p>
-<h3 id="yarn-context-processing">YaRN Context Processing</h3>
+<h3 id="context-management">Context Management</h3>
 <p><strong>What It Is</strong>:
-Dynamic context window management that lets SAM handle everything from quick chats to analyzing massive documents.</p>
-<p><strong>Context Window Profiles</strong>:</p>
-<table>
-<thead>
-<tr>
-<th>Profile</th>
-<th>Scaling</th>
-<th>Use Case</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Default</td>
-<td>Low</td>
-<td>Regular conversations</td>
-</tr>
-<tr>
-<td>Extended</td>
-<td>Medium</td>
-<td>Long conversations</td>
-</tr>
-<tr>
-<td>Universal</td>
-<td>High</td>
-<td>Modern LLMs, large docs (DEFAULT)</td>
-</tr>
-<tr>
-<td>Mega</td>
-<td>Enterprise</td>
-<td>Massive documents and RAG</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Intelligent Compression</strong>:
-- Analyzes message importance
-- Preserves critical information
-- Compresses less important content
-- Uses semantic clustering
-- Maintains conversation coherence</p>
-<p><strong>When YaRN Activates</strong>:
-- Automatically when context exceeds base window
-- Compression triggered at 70% of max tokens
-- Transparent to user - just works</p>
+Budget-aware context management that keeps long conversations and big documents inside the model's window - without re-sending everything every turn.</p>
+<p><strong>How It Works</strong>:
+- SAM tracks the model's context window (learned from the provider or server) and a token estimate of the conversation
+- When usage reaches <strong>75% of the window</strong>, SAM compacts: older messages are trimmed or summarized so the request fits comfortably
+- With headroom, the message array is sent unchanged, so the server can reuse its cached prompt prefix and responses stay fast
+- The "recent window" start is sticky - it doesn't creep forward one message per turn, which would force the server to re-process the whole conversation each time</p>
 <p><strong>Benefits</strong>:
-- Never see "context too long" errors
-- Handle massive documents with ease
-- Long conversations preserve important context
-- Optimized automatically for each model's capabilities</p>
+- Rarely see "context too long" errors
+- Long conversations keep working - older context moves to the archive, not the trash
+- Faster responses on providers that support prompt caching
+- Works automatically; the context window is adjustable per conversation in Advanced Parameters</p>
 <hr />
 <h2 id="context-archive-recall">Context Archive &amp; Recall</h2>
-<p>When YaRN compresses conversations to fit context limits, older messages don't disappear. They're archived for later retrieval.</p>
+<p>When context management trims conversations to fit the model's limits, older messages don't disappear. They're archived for later retrieval.</p>
 <h3 id="how-it-works_1">How It Works</h3>
 <ol>
-<li><strong>Automatic Archiving</strong>: When context exceeds model limits, YaRN compresses older messages</li>
+<li><strong>Automatic Archiving</strong>: When trimming drops older messages, they're archived instead of discarded</li>
 <li><strong>Smart Preservation</strong>: Compressed messages are archived with summaries and key topics</li>
 <li><strong>SQLite Storage</strong>: Archives stored locally in efficient database format</li>
 <li><strong>On-Demand Recall</strong>: Use <code>recall_history</code> tool to search archived context</li>
@@ -584,7 +338,7 @@ Dynamic context window management that lets SAM handle everything from quick cha
 - Reference earlier decisions in long conversations
 - Find information from hours or days ago
 - Search across ALL agents in a shared topic
-- Recover context that YaRN compressed</p>
+- Recover context trimmed from earlier in the conversation</p>
 <p><strong>Example:</strong></p>
 <pre><code>You: What did we decide about the database schema earlier?
 
@@ -820,19 +574,27 @@ Find API endpoint definitions
 <strong>serpapi</strong>: Professional search via SerpAPI (Google, Bing, Amazon, etc.)
 <strong>scrape</strong>: Extract content from websites (JavaScript-enabled)
 <strong>fetch</strong>: Retrieve main content from webpage (faster, basic HTTP)</p>
+<h3 id="search-providers">Search Providers</h3>
+<p>Web search is opt-in per provider - a provider never runs just because a key happens to exist. Configure them under <strong>Preferences &rarr; Web Search</strong>:</p>
+<ul>
+<li><strong>DuckDuckGo</strong>: keyless Instant Answer API, always available</li>
+<li><strong>SerpAPI</strong>: professional-grade results, key stored in the macOS Keychain</li>
+<li><strong>Keenable</strong>: hosted search with an API key</li>
+<li><strong>WebRouter</strong>: a local CLI fronting roughly 30 search backends</li>
+</ul>
+
 <h3 id="professional-search-serpapi">Professional Search (SerpAPI)</h3>
 <p>When enabled, SAM can use SerpAPI for professional-grade search:</p>
 <p><strong>Search Engines</strong>:
 - Google Search
-- Google AI Overviews
-- Bing
+- Bing Search
+- Google News
+- Google Images
 - Amazon Products
 - eBay
 - Walmart
 - TripAdvisor
-- Yelp
-- Google Maps
-- Google Scholar</p>
+- Yelp</p>
 <p><strong>Example</strong>:</p>
 <pre><code>You: Search Amazon for the best-rated wireless headphones under $200
 

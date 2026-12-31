@@ -27,7 +27,7 @@
 <p class="lead">Configure and use different AI providers with CLIO. Models change frequently — use <code>/api models</code> inside CLIO to see current availability.</p>
 
 <h2>Supported Providers</h2>
-<p>CLIO supports 16+ AI providers. All API providers are OpenAI-compatible; Anthropic, Google, and NVIDIA have native protocol adapters.</p>
+<p>CLIO supports 25 AI providers, configured in <code>lib/CLIO/Providers.pm</code>. Anthropic, Google, and NVIDIA use native protocol adapters; everything else is OpenAI-compatible or Copilot format. You can also point CLIO at any OpenAI-compatible endpoint with a custom provider.</p>
 
 <table>
     <tr>
@@ -41,13 +41,13 @@
         <td>OAuth</td>
     </tr>
     <tr>
-        <td><strong>Anthropic</strong></td>
-        <td><code>anthropic</code></td>
+        <td><strong>OpenAI</strong></td>
+        <td><code>openai</code></td>
         <td>API Key</td>
     </tr>
     <tr>
-        <td><strong>OpenAI</strong></td>
-        <td><code>openai</code></td>
+        <td><strong>Anthropic</strong></td>
+        <td><code>anthropic</code></td>
         <td>API Key</td>
     </tr>
     <tr>
@@ -61,13 +61,33 @@
         <td>API Key</td>
     </tr>
     <tr>
-        <td><strong>Charm Hyper</strong></td>
-        <td><code>hyper</code></td>
+        <td><strong>llama.cpp (Local)</strong></td>
+        <td><code>llama.cpp</code></td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><strong>gufo (Local)</strong></td>
+        <td><code>gufo</code></td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><strong>LM Studio (Local)</strong></td>
+        <td><code>lmstudio</code></td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><strong>Ollama Cloud</strong></td>
+        <td><code>ollama_cloud</code></td>
         <td>API Key</td>
     </tr>
     <tr>
         <td><strong>OpenRouter</strong></td>
         <td><code>openrouter</code></td>
+        <td>API Key</td>
+    </tr>
+    <tr>
+        <td><strong>Vercel AI Gateway</strong></td>
+        <td><code>vercel</code></td>
         <td>API Key</td>
     </tr>
     <tr>
@@ -81,8 +101,38 @@
         <td>API Key</td>
     </tr>
     <tr>
-        <td><strong>Ollama Cloud</strong></td>
-        <td><code>ollama_cloud</code></td>
+        <td><strong>Opper</strong></td>
+        <td><code>opper</code></td>
+        <td>API Key</td>
+    </tr>
+    <tr>
+        <td><strong>Charm Hyper</strong></td>
+        <td><code>hyper</code></td>
+        <td>API Key</td>
+    </tr>
+    <tr>
+        <td><strong>Cheaper Inference</strong></td>
+        <td><code>cheaperinference</code></td>
+        <td>API Key</td>
+    </tr>
+    <tr>
+        <td><strong>cheapaimodel</strong></td>
+        <td><code>cheapaimodel</code></td>
+        <td>API Key</td>
+    </tr>
+    <tr>
+        <td><strong>Standard Compute</strong></td>
+        <td><code>standardcompute</code></td>
+        <td>API Key</td>
+    </tr>
+    <tr>
+        <td><strong>MartLLM</strong></td>
+        <td><code>uberllm</code></td>
+        <td>API Key</td>
+    </tr>
+    <tr>
+        <td><strong>Synap by Linkrra</strong></td>
+        <td><code>synap</code></td>
         <td>API Key</td>
     </tr>
     <tr>
@@ -91,33 +141,23 @@
         <td>API Key</td>
     </tr>
     <tr>
-        <td><strong>Z.AI</strong></td>
+        <td><strong>MiniMax Token Plan</strong></td>
+        <td><code>minimax_token</code></td>
+        <td>API Key</td>
+    </tr>
+    <tr>
+        <td><strong>Z.AI (Chat)</strong></td>
         <td><code>zai</code></td>
+        <td>API Key</td>
+    </tr>
+    <tr>
+        <td><strong>Z.AI (Coding)</strong></td>
+        <td><code>zai_coding</code></td>
         <td>API Key</td>
     </tr>
     <tr>
         <td><strong>NVIDIA NIM</strong></td>
         <td><code>nvidia</code></td>
-        <td>API Key</td>
-    </tr>
-    <tr>
-        <td><strong>Vercel AI Gateway</strong></td>
-        <td><code>vercel</code></td>
-        <td>API Key</td>
-    </tr>
-    <tr>
-        <td><strong>llama.cpp</strong> (Local)</td>
-        <td><code>llama.cpp</code></td>
-        <td>None</td>
-    </tr>
-    <tr>
-        <td><strong>LM Studio</strong> (Local)</td>
-        <td><code>lmstudio</code></td>
-        <td>None</td>
-    </tr>
-    <tr>
-        <td><strong>SAM</strong> (Local)</td>
-        <td><code>sam</code></td>
         <td>API Key</td>
     </tr>
 </table>
@@ -153,7 +193,7 @@
     <li><strong>For coding:</strong> Latest GPT-4, Claude, or DeepSeek Coder models</li>
     <li><strong>For reasoning:</strong> o1 or comparable reasoning models</li>
     <li><strong>For speed:</strong> Faster, smaller models</li>
-    <li><strong>For privacy:</strong> llama.cpp or SAM (local models)</li>
+    <li><strong>For privacy:</strong> llama.cpp, gufo, or LM Studio (local servers)</li>
     <li><strong>For cost:</strong> DeepSeek or smaller cloud models</li>
 </ul>
 <p>Models change frequently. After configuring your provider, use <code>/api models</code> to see the current list of available models.</p>

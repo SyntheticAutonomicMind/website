@@ -141,12 +141,12 @@ Directory Structure:
 
 <p><strong>Conversations</strong>:
 1. <strong>"Market Research"</strong>
-   - Personality: Scientist (analytical, thorough)
+   - System prompt: Scientist-style (analytical, thorough)
    - Model: a strong reasoning model
    - Working Dir: research/</p>
 <ol>
 <li><strong>"Budget & Finances"</strong></li>
-<li>Personality: Professional (direct, business-focused)</li>
+<li>System prompt: Professional-style (direct, business-focused)</li>
 <li>Model: a strong writing model</li>
 <li>
 <p>Working Dir: finances/</p>
@@ -154,7 +154,7 @@ Directory Structure:
 <li>
 <p><strong>"Neighborhood Comparison"</strong></p>
 </li>
-<li>Personality: Scientist</li>
+<li>System prompt: Scientist-style</li>
 <li>Model: a strong reasoning model</li>
 <li>
 <p>Working Dir: neighborhoods/</p>
@@ -162,7 +162,7 @@ Directory Structure:
 <li>
 <p><strong>"Document Checklist"</strong></p>
 </li>
-<li>Personality: Professional</li>
+<li>System prompt: Professional-style</li>
 <li>Model: a small, fast model (sufficient for lists)</li>
 <li>Working Dir: documents/</li>
 </ol>
@@ -258,7 +258,7 @@ The effective context window comes from the active model's reported capability -
 Complex Logic      → Frontier reasoning model (best reasoning)
 Creative Writing   → Claude-family model (creative)
 Code Generation    → Copilot or a code-optimized model
-Privacy-Critical   → Local MLX/GGUF models (offline)
+Privacy-Critical   → Model on a local server (offline)
 </code></pre>
 
 <p><strong>Cost Optimization</strong>:</p>
@@ -311,10 +311,10 @@ Glob: Find by filename
 <p><strong>Setup</strong> (Day 1):</p>
 <pre><code>1. Create shared topic: "AI in Healthcare Report"
 2. Create four conversations:
-   - "Literature Review" (Scientist personality, working dir: sources/)
-   - "Data Analysis" (Professional personality, working dir: data/)
-   - "Writing" (Creative personality, working dir: drafts/)
-   - "Fact-Checking" (Scientist personality, working dir: sources/)
+   - "Literature Review" (Scientist-style prompt, working dir: sources/)
+   - "Data Analysis" (Professional-style prompt, working dir: data/)
+   - "Writing" (Creative-style prompt, working dir: drafts/)
+   - "Fact-Checking" (Scientist-style prompt, working dir: sources/)
 3. Enable shared topic in all conversations
 </code></pre>
 
